@@ -1,0 +1,65 @@
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+:root {
+  --cream: #fff3f1;
+  --ink: #4a0f26;
+  --ink-soft: #7d3550;
+  --rind: #0d9a3b;
+  --rind-dark: #06702a;
+  --gold-deep: #f2a81d;
+  --card: #ffffff;
+  --display: "Fredoka Variable", "Fredoka", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* keeps anchored sections clear of the sticky nav */
+  scroll-padding-top: 70px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: "Nunito Variable", "Nunito", system-ui, sans-serif;
+  font-size: 17.5px;
+  line-height: 1.62;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  line-height: 1.05;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+code {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: rgba(74, 15, 38, 0.08);
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(13, 154, 59, 0.7);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
