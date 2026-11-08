@@ -1,0 +1,42 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.6rem;
+  border-radius: 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    filter 0.15s;
+}
+
+.btn-green {
+  color: #fff;
+  background: linear-gradient(#52de68, var(--rind));
+  text-shadow: 0 2px 0 rgba(6, 80, 28, 0.45);
+  box-shadow:
+    0 5px 0 var(--rind-dark),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-green:hover {
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  transform: translateY(3px);
+}
+
+.btn-green:active {
+  filter: brightness(0.95);
+  box-shadow:
+    0 2px 0 var(--rind-dark),
+    inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}

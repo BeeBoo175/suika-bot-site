@@ -1,0 +1,128 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1.5rem;
+  background: rgba(255, 246, 243, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--rind);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: transform 0.08s;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand:hover img {
+  animation: spin 0.8s ease-in-out;
+}
+
+.brand:active {
+  transform: translateY(1px);
+}
+
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.95rem 0.3rem 0.45rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(74, 15, 38, 0.13);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.nav nav a img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transform-origin: 50% 80%;
+}
+
+.nav nav a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 rgba(74, 15, 38, 0.13);
+}
+
+.nav nav a:hover img {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.nav nav a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(74, 15, 38, 0.13);
+}
+
+.nav nav .nav-cta {
+  padding-right: 1.1rem;
+  color: #fff;
+  background: linear-gradient(#52de68, var(--rind));
+  text-shadow: 0 2px 0 rgba(6, 80, 28, 0.45);
+  box-shadow:
+    0 3px 0 var(--rind-dark),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+}
+
+.nav nav .nav-cta:hover {
+  box-shadow:
+    0 5px 0 var(--rind-dark),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+}
+
+.nav nav .nav-cta:active {
+  box-shadow:
+    0 1px 0 var(--rind-dark),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.3);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-14deg) scale(1.12);
+  }
+  60% {
+    transform: rotate(10deg) scale(1.12);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav nav a:not(.nav-cta) {
+    display: none;
+  }
+}

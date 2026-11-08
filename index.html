@@ -8,9 +8,41 @@
       name="description"
       content="A bookmark for suika.world that draws where a trained model would drop the fruit, the path it takes, and whether it ends in a merge."
     />
+    <link rel="icon" href="/fruit/watermelon.png" />
   </head>
   <body>
-    <main id="top"></main>
+    <header class="nav">
+      <a class="brand" href="#top"><img src="/fruit/watermelon.png" alt="" />Suika Bot</a>
+      <nav>
+        <a href="#overlay"><img src="/fruit/cherry.png" alt="" />Overlay</a>
+        <a href="#move"><img src="/fruit/strawberry.png" alt="" />One move</a>
+        <a href="#results"><img src="/fruit/grape.png" alt="" />Results</a>
+        <a href="#tests"><img src="/fruit/orange.png" alt="" />Testing</a>
+        <a class="nav-cta" href="#install"><img src="/fruit/apple.png" alt="" />Install</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="seeds"></div>
+        <div class="hero-in">
+          <div class="hero-copy">
+            <h1>See where the next fruit should go.</h1>
+            <p class="lede">A bookmark for suika.world. It draws the column a trained model would pick.</p>
+            <div class="actions">
+              <a class="btn btn-green" href="#install">Get the bookmark</a>
+            </div>
+          </div>
+        </div>
+        <svg class="rind" viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 22 Q360 -6 720 22 T1440 22 T2160 22 T2880 22 V80 H0Z" fill="#fff6f3" />
+          <path d="M0 34 Q360 6 720 34 T1440 34 T2160 34 T2880 34 V80 H0Z" fill="#9be58f" />
+          <path d="M0 46 Q360 18 720 46 T1440 46 T2160 46 T2880 46 V80 H0Z" fill="#0d9a3b" />
+          <path d="M0 62 Q360 34 720 62 T1440 62 T2160 62 T2880 62 V80 H0Z" fill="#06702a" />
+          <path d="M0 70 Q360 44 720 70 T1440 70 T2160 70 T2880 70 V80 H0Z" fill="#fff3f1" />
+        </svg>
+      </section>
+    </main>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
