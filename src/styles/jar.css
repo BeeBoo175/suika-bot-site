@@ -38,7 +38,15 @@
   pointer-events: none;
 }
 
-.pile {
+.world svg {
+  position: absolute;
+  inset: 0;
+  width: 628px;
+  height: 886px;
+}
+
+.pile,
+.held-layer {
   position: absolute;
   inset: 0;
 }
@@ -70,4 +78,43 @@
   100% {
     scale: 1;
   }
+}
+
+.guide-line,
+.path-line,
+.ghost {
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.guide-line.on,
+.path-line.on,
+.ghost.on {
+  opacity: 1;
+}
+
+.guide-line {
+  stroke: rgba(120, 255, 170, 0.95);
+  stroke-width: 6;
+  filter: drop-shadow(0 0 8px rgba(120, 255, 170, 0.95));
+}
+
+.path-line {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 4;
+  stroke-dasharray: 4 10;
+  stroke-linecap: round;
+}
+
+.ghost {
+  stroke: rgba(255, 214, 90, 0.95);
+  fill: rgba(255, 214, 90, 0.28);
+  stroke-width: 4;
+  stroke-dasharray: 12 8;
+}
+
+.ghost.rest {
+  stroke: rgba(120, 255, 170, 0.95);
+  fill: rgba(120, 255, 170, 0.22);
 }

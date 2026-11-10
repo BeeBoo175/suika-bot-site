@@ -53,3 +53,8 @@ export async function loadRecording(url: string): Promise<Recording> {
   }
   return recording;
 }
+
+export function boardBefore(recording: Recording, dropIndex: number): readonly FruitRow[] {
+  const previous = recording.drops[dropIndex - 1];
+  return previous ? (previous.frames.at(-1) ?? []) : recording.start;
+}
