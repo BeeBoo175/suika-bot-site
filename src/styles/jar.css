@@ -1,0 +1,73 @@
+.jar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 628 / 886;
+}
+
+.jar-back,
+.jar-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.jar-back {
+  filter: drop-shadow(0 14px 18px rgba(122, 18, 56, 0.28));
+}
+
+.jar::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 27%;
+  bottom: 3%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* fruit positions are in jar-art pixels, so the world is scaled to the jar from script */
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 628px;
+  height: 886px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.pile {
+  position: absolute;
+  inset: 0;
+}
+
+.sprite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.sprite img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.sprite img.pop {
+  animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    scale: 0.55;
+  }
+  60% {
+    scale: 1.18;
+  }
+  100% {
+    scale: 1;
+  }
+}

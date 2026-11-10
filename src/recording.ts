@@ -38,3 +38,18 @@ export interface Recording {
   readonly drops: readonly RecordedDrop[];
   readonly over: boolean;
 }
+
+/** The recording the page plays; replaced by `npm run record`. */
+export const HERO_RECORDING_URL = "/recordings/hero.json";
+
+export async function loadRecording(url: string): Promise<Recording> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Could not load ${url}: HTTP ${response.status}`);
+  }
+  const recording = (await response.json()) as Recording;
+  if (recording.version !== 1) {
+    throw new Error(`Unsupported recording version ${String(recording.version)}`);
+  }
+  return recording;
+}

@@ -1,0 +1,19 @@
+
+.fit {
+  width: 100%;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  width: 700px;
+  height: 580px;
+  transform-origin: top left;
+}
+
+.stage .jar {
+  position: absolute;
+  left: 250px;
+  top: 12px;
+  width: 360px;
+}
