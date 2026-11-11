@@ -1,5 +1,6 @@
 import "./style.css";
 import { startHero } from "./hero";
+import { startStill } from "./still";
 
 const STAGE_WIDTH = 700;
 
@@ -20,3 +21,4 @@ function fitStage(): void {
 
 fitStage();
 startHero().catch((error: unknown) => console.error(error));
+startStill().catch((error: unknown) => console.error(error));

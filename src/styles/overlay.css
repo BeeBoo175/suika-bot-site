@@ -1,0 +1,94 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: center;
+}
+
+.copy .legend {
+  margin: 0.4rem 0 1.4rem;
+}
+
+.legend {
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+.legend svg {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  padding: 5px;
+  border-radius: 12px;
+  background: radial-gradient(#ff9996, #f43f5e);
+  box-shadow: 0 3px 0 #c42846;
+}
+
+.legend .guide-line,
+.legend .path-line,
+.legend .ghost {
+  stroke-width: 3;
+}
+
+.legend .path-line {
+  stroke-dasharray: 2 5;
+}
+
+.legend b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.jar-card {
+  width: 270px;
+  padding: 1rem 1.2rem 0.6rem;
+  border-radius: 28px;
+  background:
+    url("/ui/background.svg") repeat,
+    radial-gradient(#ff9996 30%, #f43f5e);
+  box-shadow:
+    0 8px 0 #c42846,
+    0 24px 40px -18px rgba(244, 63, 94, 0.6);
+}
+
+.jar-card .jar {
+  margin-top: -8%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 2.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(74, 15, 38, 0.09);
+  font-size: 0.95rem;
+}
+
+.chips b {
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

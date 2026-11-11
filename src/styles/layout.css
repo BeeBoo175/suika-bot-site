@@ -1,0 +1,56 @@
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem;
+}
+
+.h {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.h img {
+  flex: none;
+  width: 52px;
+  height: auto;
+  filter: drop-shadow(0 4px 0 rgba(74, 15, 38, 0.18));
+  animation: bob 3.2s ease-in-out infinite alternate;
+  transition: scale 0.2s;
+}
+
+.h:hover img {
+  scale: 1.18;
+}
+
+.h.light {
+  color: #fff;
+}
+
+.sub {
+  max-width: 44rem;
+}
+
+.note {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+  to {
+    transform: translateY(4px) rotate(5deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 4rem 1.5rem;
+  }
+}
