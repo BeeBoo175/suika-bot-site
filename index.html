@@ -97,6 +97,41 @@
           <li><b>Load model</b> opens an exported <code>.onnx</code> file</li>
         </ul>
       </section>
+
+      <section class="wrap" id="move">
+        <h2 class="h"><img src="/fruit/strawberry.png" alt="" />How a column gets picked</h2>
+        <div class="drop">
+          <article class="step left">
+            <span class="num">1</span>
+            <div class="card">
+              <h3>Read the board</h3>
+              <p>Every fruit, the held and next fruit, and what is left in the bag.</p>
+            </div>
+          </article>
+          <article class="step right">
+            <span class="num">2</span>
+            <div class="card">
+              <h3>Propose columns</h3>
+              <p>A network scores 32 columns. The best few go on.</p>
+            </div>
+          </article>
+          <article class="step left">
+            <span class="num">3</span>
+            <div class="card">
+              <h3>Try them for real</h3>
+              <p>Each is dropped on a copy of the game's physics.</p>
+            </div>
+          </article>
+          <article class="step right">
+            <span class="num">4</span>
+            <div class="card">
+              <h3>Pick the safest</h3>
+              <p>Best board after the drop wins, allowing for a bad next fruit.</p>
+            </div>
+          </article>
+          <div class="landing"><img src="/fruit/persimmon.png" alt="" /></div>
+        </div>
+      </section>
     </main>
 
     <script type="module" src="/src/main.ts"></script>
