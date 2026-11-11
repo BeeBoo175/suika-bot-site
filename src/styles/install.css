@@ -1,0 +1,32 @@
+.install {
+  position: relative;
+  color: #eafbe9;
+  background: var(--rind-dark);
+  border-radius: 56px 56px 0 0;
+}
+
+/* the seed pattern is dark on light; inverted it reads as pale seeds on the rind */
+.install::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/ui/background.svg") repeat;
+  filter: invert(1);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.install .wrap {
+  position: relative;
+}
+
+.steps {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  padding-left: 1.3rem;
+}
+
+.steps li {
+  padding: 0.2rem 0;
+}
