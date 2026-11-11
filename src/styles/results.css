@@ -82,12 +82,15 @@
 .track i {
   position: relative;
   display: block;
+  width: 0;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(#8cf07a, var(--rind));
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4);
+  transition: width 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* The cap is offset with translate because the roll uses rotate, which applies after translate, and a transform offset would swing with the angle. */
 .cap {
   position: absolute;
   top: 50%;
@@ -98,6 +101,7 @@
   height: 46px;
   translate: 50% -50%;
   filter: drop-shadow(0 3px 0 rgba(74, 15, 38, 0.2));
+  transition: rotate 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .cap img {
