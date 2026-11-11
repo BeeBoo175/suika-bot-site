@@ -1,0 +1,121 @@
+.band {
+  position: relative;
+  background: #ffe2df;
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/ui/background.svg") repeat;
+  pointer-events: none;
+}
+
+.band .wrap {
+  position: relative;
+}
+
+.pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin: 2rem 0 2.4rem;
+}
+
+.pill {
+  padding: 1.1rem 1.4rem 1.2rem;
+  border: 3px solid #fff3c4;
+  border-radius: 26px;
+  background: linear-gradient(#ffe38a, var(--gold-deep));
+  box-shadow: 0 6px 0 #b97a0a;
+}
+
+.pill b {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(130, 80, 0, 0.4);
+}
+
+.pill b img {
+  width: 36px;
+}
+
+.pill span {
+  font-weight: 700;
+  color: #6a3f06;
+}
+
+.gauges {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.gauge {
+  display: grid;
+  grid-template-columns: 230px 1fr 72px;
+  align-items: center;
+  gap: 1.2rem;
+  font-weight: 700;
+}
+
+.gauge b {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  text-align: right;
+}
+
+.track {
+  position: relative;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(74, 15, 38, 0.14);
+  box-shadow: inset 0 3px 0 rgba(74, 15, 38, 0.1);
+}
+
+.track i {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(#8cf07a, var(--rind));
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4);
+}
+
+.cap {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  translate: 50% -50%;
+  filter: drop-shadow(0 3px 0 rgba(74, 15, 38, 0.2));
+}
+
+.cap img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+@media (max-width: 900px) {
+  .pills {
+    grid-template-columns: 1fr;
+  }
+
+  .gauge {
+    grid-template-columns: 1fr 64px;
+  }
+
+  .gauge label {
+    grid-column: 1 / -1;
+  }
+}
