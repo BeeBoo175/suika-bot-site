@@ -1,0 +1,61 @@
+.chain {
+  overflow: hidden;
+  padding: 1.5rem 0 0.9rem;
+  border-bottom: 3px dotted rgba(74, 15, 38, 0.18);
+}
+
+/* script sets --run to one run's width and --ticker-s to the time that takes, so sliding exactly one run loops seamlessly. */
+.chain-track {
+  display: flex;
+  width: max-content;
+  animation: ticker var(--ticker-s, 46s) linear infinite;
+}
+
+.run {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-right: 1.1rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.link img {
+  height: 46px;
+  width: auto;
+}
+
+.link b {
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(#ffe38a, var(--gold-deep));
+  box-shadow: 0 2px 0 #b97a0a;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(130, 80, 0, 0.4);
+}
+
+.arrow {
+  font-style: normal;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  color: rgba(74, 15, 38, 0.3);
+}
+
+.seam {
+  width: 26px;
+  height: auto;
+  margin: 0 0.6rem;
+  opacity: 0.85;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(calc(-1 * var(--run, 50%)));
+  }
+}
