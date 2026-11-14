@@ -84,6 +84,20 @@
   box-shadow: 0 1px 0 rgba(74, 15, 38, 0.13);
 }
 
+.nav nav a.active:not(.nav-cta) {
+  color: #5a3500;
+  background: linear-gradient(#ffe38a, var(--gold-deep));
+  box-shadow: 0 3px 0 #b97a0a;
+}
+
+.nav nav a.active:not(.nav-cta):hover {
+  box-shadow: 0 5px 0 #b97a0a;
+}
+
+.nav nav a.active:not(.nav-cta):active {
+  box-shadow: 0 1px 0 #b97a0a;
+}
+
 .nav nav .nav-cta {
   padding-right: 1.1rem;
   color: #fff;

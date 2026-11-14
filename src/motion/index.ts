@@ -1,6 +1,7 @@
 import { initCounters } from "./counters";
 import { initDropPath } from "./drop-path";
 import { initGauges } from "./gauges";
+import { initNavSpy } from "./nav";
 import { initParallax } from "./parallax";
 import { initReveals } from "./reveal";
 import { initTicker } from "./ticker";
@@ -13,5 +14,6 @@ export function initMotion(): void {
   initGauges();
   initTilt();
   initDropPath();
+  initNavSpy();
   initParallax();
 }
