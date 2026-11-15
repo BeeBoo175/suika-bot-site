@@ -1,3 +1,5 @@
+import { REDUCED } from "./observe";
+
 const SECTION_IDS = ["overlay", "move", "results", "tests", "install"];
 const CURRENT_LINE = 0.35;
 
@@ -24,4 +26,22 @@ export function initNavSpy(): void {
   };
   addEventListener("scroll", () => update(true), { passive: true });
   update(false);
+}
+
+/** CSS smooth scrolling would also animate the jump when a URL with a hash loads, so it is done on click only. */
+export function initAnchors(): void {
+  const behavior = REDUCED ? "auto" : "smooth";
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+    link.addEventListener("click", (event) => {
+      const hash = link.getAttribute("href") ?? "#";
+      event.preventDefault();
+      if (hash === "#" || hash === "#top") {
+        scrollTo({ top: 0, behavior });
+        history.replaceState(null, "", location.pathname + location.search);
+        return;
+      }
+      document.querySelector(hash)?.scrollIntoView({ behavior, block: "start" });
+      history.replaceState(null, "", hash);
+    });
+  }
 }
