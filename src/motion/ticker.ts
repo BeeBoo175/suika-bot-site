@@ -1,13 +1,15 @@
-import { FRUITS, type Fruit } from "../fruits";
+import { ALL_FRUITS, type Fruit } from "../fruits";
 
 const TICKER_SPEED_PX_PER_S = 26;
 
+/** The blueberry ends the ladder: it never merges again, so it has no points badge. */
 function item(fruit: Fruit): string {
-  return `<span class="link"><img src="/fruit/${fruit.id}.png" alt="" /><b>${fruit.score}</b></span>`;
+  const points = fruit.score > 0 ? `<b>${fruit.score}</b>` : "";
+  return `<span class="link"><img src="/fruit/${fruit.id}.png" alt="" />${points}</span>`;
 }
 
 const RUN_HTML =
-  FRUITS.map(item).join('<i class="arrow">&rsaquo;</i>') + '<img class="seam" src="/ui/star.png" alt="" />';
+  ALL_FRUITS.map(item).join('<i class="arrow">&rsaquo;</i>') + '<img class="seam" src="/ui/star.png" alt="" />';
 
 /** The strip repeats the run until it covers the viewport with one run to spare, then slides exactly one run, so the loop is seamless at any width. */
 export function initTicker(): void {
