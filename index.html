@@ -9,6 +9,10 @@
       content="A bookmark for suika.world that draws where a trained model would drop the fruit, the path it takes, and whether it ends in a merge."
     />
     <link rel="icon" href="/fruit/watermelon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <header class="nav">
@@ -196,6 +200,17 @@
       </section>
     </main>
 
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var show = function () {
+          root.classList.add("ready");
+        };
+        var fonts = ['700 1em "Fredoka Variable"', '400 1em "Nunito Variable"', '700 1em "Nunito Variable"', '400 1em "JetBrains Mono"', '700 1em "JetBrains Mono"'];
+        Promise.all(fonts.map(function (font) { return document.fonts.load(font); })).then(show, show);
+        setTimeout(show, 1500);
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

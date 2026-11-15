@@ -1,4 +1,3 @@
-import "./style.css";
 import { startHero } from "./hero";
 import { initMotion } from "./motion";
 import { startStill } from "./still";
@@ -21,6 +20,9 @@ function fitStage(): void {
 }
 
 fitStage();
-startHero().catch((error: unknown) => console.error(error));
+startHero().catch((error: unknown) => {
+  console.error(error);
+  document.getElementById("stage")?.classList.add("ready");
+});
 startStill().catch((error: unknown) => console.error(error));
 initMotion();

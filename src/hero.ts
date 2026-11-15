@@ -171,6 +171,8 @@ export async function startHero(): Promise<void> {
     board = recording.start;
     view.setRows(board, false);
     jarMount.style.opacity = "1";
+    renderPanel();
+    stage.classList.add("ready");
     for (const [index, drop] of recording.drops.entries()) {
       await playDrop(drop, index);
     }
