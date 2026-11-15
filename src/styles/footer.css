@@ -1,0 +1,11 @@
+.foot {
+  padding: 1.6rem 1.5rem;
+  background: #04501c;
+  color: #a9dcae;
+  font-size: 0.9rem;
+}
+
+.foot p {
+  max-width: 1060px;
+  margin: 0 auto;
+}
