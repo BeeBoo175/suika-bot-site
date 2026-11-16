@@ -3,9 +3,9 @@ import { ALL_FRUITS, type Fruit } from "../fruits";
 const TICKER_SPEED_PX_PER_S = 26;
 
 /** The blueberry ends the ladder: it never merges again, so it has no points badge. */
-function item(fruit: Fruit): string {
+function item(fruit: Fruit, index: number): string {
   const points = fruit.score > 0 ? `<b>${fruit.score}</b>` : "";
-  return `<span class="link"><img src="/fruit/${fruit.id}.png" alt="" />${points}</span>`;
+  return `<span class="link" data-fruit="${index}"><img src="/fruit/${fruit.id}.png" alt="" />${points}</span>`;
 }
 
 const RUN_HTML =

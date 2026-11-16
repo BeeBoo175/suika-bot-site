@@ -35,6 +35,10 @@ const BLUEBERRY: Fruit = {
 /** Indexed by the fruit index a recording stores: 0 cherry up to 10 watermelon, 11 blueberry. */
 export const ALL_FRUITS: readonly Fruit[] = [...FRUITS, BLUEBERRY];
 
+export function mergeResult(index: number): Fruit {
+  return ALL_FRUITS[index + 1];
+}
+
 /** Game sprite pixels to jar-art pixels, derived from the game's world-to-stage scale. */
 const SPRITE_TO_JAR = 0.4182;
 

@@ -22,11 +22,40 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  cursor: pointer;
 }
 
 .link img {
   height: 46px;
   width: auto;
+  transform-origin: 50% 85%;
+  transition: transform 0.15s ease-out;
+}
+
+.link.hot img {
+  transform: scale(1.2);
+}
+
+.chain-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  padding: 0.35rem 0.8rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.chain-tip.on {
+  opacity: 1;
 }
 
 .link b {
