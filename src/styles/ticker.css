@@ -2,6 +2,13 @@
   overflow: hidden;
   padding: 1.5rem 0 0.9rem;
   border-bottom: 3px dotted rgba(74, 15, 38, 0.18);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.chain.grabbing {
+  cursor: grabbing;
 }
 
 /* script sets --run to one run's width and --ticker-s to the time that takes, so sliding exactly one run loops seamlessly. */
@@ -32,8 +39,16 @@
   transition: transform 0.15s ease-out;
 }
 
+.link img {
+  -webkit-user-drag: none;
+}
+
 .link.hot img {
   transform: scale(1.2);
+}
+
+.chain.grabbing .link img {
+  transform: scale(1.08, 0.86);
 }
 
 .chain-tip {

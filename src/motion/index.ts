@@ -5,12 +5,14 @@ import { initAnchors, initNavSpy } from "./nav";
 import { initParallax } from "./parallax";
 import { initReveals } from "./reveal";
 import { initTicker } from "./ticker";
+import { initTickerDrag } from "./ticker-drag";
 import { initTickerTip } from "./ticker-tip";
 import { initTilt } from "./tilt";
 
 export function initMotion(): void {
   initTicker();
   initTickerTip();
+  initTickerDrag();
   initReveals();
   initCounters();
   initGauges();

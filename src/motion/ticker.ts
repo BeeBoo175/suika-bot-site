@@ -1,6 +1,6 @@
 import { ALL_FRUITS, type Fruit } from "../fruits";
 
-const TICKER_SPEED_PX_PER_S = 26;
+export const TICKER_SPEED_PX_PER_S = 26;
 
 /** The blueberry ends the ladder: it never merges again, so it has no points badge. */
 function item(fruit: Fruit, index: number): string {
