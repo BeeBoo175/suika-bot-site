@@ -6,6 +6,7 @@ import { initParallax } from "./parallax";
 import { initReveals } from "./reveal";
 import { initTicker } from "./ticker";
 import { initTickerDrag } from "./ticker-drag";
+import { initTickerMerge } from "./ticker-merge";
 import { initTickerTip } from "./ticker-tip";
 import { initTilt } from "./tilt";
 
@@ -13,6 +14,7 @@ export function initMotion(): void {
   initTicker();
   initTickerTip();
   initTickerDrag();
+  initTickerMerge();
   initReveals();
   initCounters();
   initGauges();

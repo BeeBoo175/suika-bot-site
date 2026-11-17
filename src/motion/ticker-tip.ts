@@ -56,7 +56,8 @@ export function initTickerTip(): void {
       return;
     }
     const found = document.elementFromPoint(pointer.x, pointer.y)?.closest<HTMLElement>(".link") ?? null;
-    const link = found && chain.contains(found) && !chain.classList.contains("grabbing") ? found : null;
+    const busy = chain.classList.contains("grabbing") || chain.classList.contains("merging");
+    const link = found && chain.contains(found) && !busy ? found : null;
     setHot(link);
     if (link) {
       const text = describeMerge(Number(link.dataset.fruit));

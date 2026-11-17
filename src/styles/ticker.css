@@ -1,5 +1,7 @@
+/* clipped sideways only, so a merge's twin can fall in from above the strip */
 .chain {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   padding: 1.5rem 0 0.9rem;
   border-bottom: 3px dotted rgba(74, 15, 38, 0.18);
   cursor: grab;
@@ -19,6 +21,7 @@
 }
 
 .run {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1.1rem;
@@ -26,6 +29,7 @@
 }
 
 .link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -73,6 +77,12 @@
   opacity: 1;
 }
 
+/* steps aside the moment a merge plays or the strip is grabbed, without waiting for a frame */
+body:has(.chain.merging) .chain-tip,
+body:has(.chain.grabbing) .chain-tip {
+  opacity: 0;
+}
+
 .link b {
   padding: 0.05rem 0.6rem;
   border-radius: 999px;
@@ -102,4 +112,37 @@
   to {
     transform: translateX(calc(-1 * var(--run, 50%)));
   }
+}
+
+.ticker-twin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.ticker-spark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+  box-shadow: 0 0 0 3px rgba(242, 168, 29, 0.35);
+  pointer-events: none;
+}
+
+.ticker-plus {
+  position: absolute;
+  right: -2px;
+  top: -22px;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(#ffe38a, var(--gold-deep));
+  box-shadow: 0 2px 0 #b97a0a;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(130, 80, 0, 0.4);
+  pointer-events: none;
 }
