@@ -1,6 +1,6 @@
 import { REDUCED } from "./observe";
 
-const SECTION_IDS = ["overlay", "move", "results", "tests", "install"];
+const SECTION_IDS = ["how", "overlay", "move", "results", "tests", "install"];
 const CURRENT_LINE = 0.35;
 
 /** The hash is only rewritten on scroll, never on load, so opening a link with a hash still lands on it. */

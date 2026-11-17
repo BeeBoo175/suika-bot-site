@@ -8,7 +8,7 @@
   transition: opacity 0.3s ease;
 }
 
-.js :is(.h, .sub, .copy p, .legend li, .jar-card, .chips li, .pill, .gauge, .note, .table-wrap, .steps li, .install .btn) {
+.js :is(.h, .sub, .copy p, .how-item, .legend li, .jar-card, .chips li, .pill, .gauge, .note, .table-wrap, .steps li, .install .btn) {
   opacity: 0;
   translate: 0 28px;
   scale: 0.97;
