@@ -1,3 +1,4 @@
+import { createClock } from "./clock";
 import { required } from "./dom";
 import { ALL_FRUITS } from "./fruits";
 import { JarView } from "./jar-view";
@@ -9,7 +10,6 @@ const SLIDE_MS = 650;
 const HOLD_MS = 450;
 const END_PAUSE_MS = 1200;
 const FADE_MS = 450;
-const MAX_FRAME_MS = 50;
 
 const AUTOPLAY_ON = { text: "Autoplay: ON (click to stop)", color: "#e0a030" };
 const AUTOPLAY_OFF = { text: "Autoplay: OFF (click to start)", color: "#1f9d55" };
@@ -30,7 +30,6 @@ export async function startHero(): Promise<void> {
 
   let autoplay = true;
   let autoRestart = true;
-  let visible = true;
   let score = 0;
   let held = recording.drops[0]?.held ?? 0;
   let next = recording.drops[0]?.next ?? 0;
@@ -53,9 +52,9 @@ export async function startHero(): Promise<void> {
     autoRestart = !autoRestart;
     paintToggle(restartButton, autoRestart ? RESTART_ON : RESTART_OFF);
   });
-  new IntersectionObserver((entries) => {
-    visible = entries.some((entry) => entry.isIntersecting);
-  }).observe(stage);
+
+  const clock = createClock(stage);
+  const { tick } = clock;
 
   let panelKey = "";
   let nextShown = -1;
@@ -93,25 +92,11 @@ export async function startHero(): Promise<void> {
     }
   }
 
-  let lastFrame = performance.now();
-  function tick(): Promise<number> {
-    return new Promise((resolve) =>
-      requestAnimationFrame((now) => {
-        const elapsed = visible ? Math.min(now - lastFrame, MAX_FRAME_MS) : 0;
-        lastFrame = now;
-        resolve(elapsed);
-      }),
-    );
-  }
-
-  async function pause(ms: number, whileDoing?: (progress: number) => void): Promise<void> {
-    let elapsed = 0;
-    while (elapsed < ms) {
-      elapsed += await tick();
-      whileDoing?.(Math.min(elapsed / ms, 1));
+  const pause = (ms: number, whileDoing?: (progress: number) => void) =>
+    clock.pause(ms, (progress) => {
+      whileDoing?.(progress);
       renderPanel();
-    }
-  }
+    });
 
   async function holdWhile(condition: () => boolean): Promise<void> {
     while (!condition()) {
