@@ -1,6 +1,12 @@
 .how {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.how-text {
+  display: grid;
   gap: 1.4rem;
 }
 
@@ -35,6 +41,137 @@
   margin: 0;
   font-size: 0.97rem;
   color: var(--ink-soft);
+}
+
+.play-card {
+  padding: 1rem;
+  border-radius: 28px;
+  background:
+    url("/ui/background.svg") repeat,
+    radial-gradient(#ff9996 30%, #f43f5e);
+  box-shadow:
+    0 8px 0 #c42846,
+    0 24px 40px -18px rgba(244, 63, 94, 0.6);
+}
+
+.over {
+  position: relative;
+  width: 700px;
+  height: 600px;
+  transform-origin: top left;
+}
+
+.over-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  margin: 0;
+  text-align: center;
+  font-size: 46px;
+  font-weight: 700;
+  color: #8f1d33;
+  opacity: 0;
+  translate: 0 -12px;
+  transition:
+    opacity 0.4s,
+    translate 0.4s;
+}
+
+.over-jar {
+  position: absolute;
+  left: 245px;
+  top: 78px;
+  width: 270px;
+}
+
+.over-end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.over .score {
+  position: relative;
+  left: auto;
+  top: auto;
+  translate: none;
+}
+
+.over-new,
+.over-menu {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.over-menu {
+  font-weight: 700;
+  font-size: 15px;
+  color: #8f1d33;
+}
+
+.over.ended .over-title {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.over.ended .over-new,
+.over.ended .over-menu {
+  opacity: 1;
+}
+
+.over .ovl {
+  bottom: 70px;
+}
+
+.over .ovl-btn {
+  background: #e0a030;
+  pointer-events: none;
+}
+
+.danger-line {
+  position: absolute;
+  left: 38px;
+  width: 552px;
+  height: 0;
+  border-top: 3px dashed rgba(255, 255, 255, 0.85);
+  transition: border-color 0.2s;
+}
+
+.over.dying .danger-line {
+  border-color: #ff3b3b;
+  animation: danger-flash 0.45s ease-in-out infinite alternate;
+}
+
+.over.dying .over-jar {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes danger-flash {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes shake {
+  20% {
+    translate: -5px 0;
+  }
+  40% {
+    translate: 5px 0;
+  }
+  60% {
+    translate: -3px 0;
+  }
+  80% {
+    translate: 3px 0;
+  }
 }
 
 @media (max-width: 900px) {

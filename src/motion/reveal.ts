@@ -5,6 +5,7 @@ const REVEAL_SELECTOR = [
   ".sub",
   ".copy p",
   ".how-item",
+  ".play-card",
   ".legend li",
   ".jar-card",
   ".chips li",

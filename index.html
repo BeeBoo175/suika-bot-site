@@ -67,16 +67,36 @@
       <section class="wrap" id="how">
         <h2 class="h"><img src="/fruit/peach.png" alt="" />How it works</h2>
         <div class="how">
-          <article class="how-item">
-            <span class="how-tag">Autoplay: ON</span>
-            <h3>It plays every drop</h3>
-            <p>Once the board has settled, the model picks a column and drops the fruit. Turn autoplay off and the panel only shows its advice, so you do the dropping.</p>
-          </article>
-          <article class="how-item">
-            <span class="how-tag">Auto-restart: ON</span>
-            <h3>It starts the next game</h3>
-            <p>When the jar overflows and the game ends, it presses New Game by itself, so a run never has to wait for you.</p>
-          </article>
+          <div class="how-text">
+            <article class="how-item">
+              <span class="how-tag">Autoplay: ON</span>
+              <h3>It plays every drop</h3>
+              <p>Once the board has settled, the model picks a column and drops the fruit. Turn autoplay off and the panel only shows its advice, so you do the dropping.</p>
+            </article>
+            <article class="how-item">
+              <span class="how-tag">Auto-restart: ON</span>
+              <h3>It starts the next game</h3>
+              <p>When the jar overflows and the game ends, it presses New Game by itself, so a run never has to wait for you.</p>
+            </article>
+          </div>
+          <div class="play-card">
+            <div class="fit" id="over-fit">
+              <div class="over" id="over">
+                <h3 class="over-title">Game Over</h3>
+                <div class="jar over-jar" id="over-jar"></div>
+                <div class="over-end">
+                  <div class="score"><span id="over-score">0</span><img src="/ui/star.png" alt="" /></div>
+                  <div class="btn btn-green over-new" id="over-new">New Game</div>
+                  <div class="over-menu">&lsaquo; Main menu</div>
+                </div>
+                <div class="ovl">
+                  <div id="over-text"></div>
+                  <div class="ovl-btn">Autoplay: ON (click to stop)</div>
+                  <div class="ovl-btn" id="over-restart">Auto-restart: ON</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

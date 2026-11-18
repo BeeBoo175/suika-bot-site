@@ -1,17 +1,20 @@
 import { startHero } from "./hero";
 import { initMotion } from "./motion";
+import { startRestartDemo } from "./restart-demo";
 import { startStill } from "./still";
 
-const STAGE_WIDTH = 700;
+/** These match the widths of .stage in stage.css and .over in how.css. */
+const HERO_STAGE_WIDTH = 700;
+const OVER_STAGE_WIDTH = 700;
 
-function fitStage(): void {
-  const fit = document.getElementById("fit");
-  const stage = document.getElementById("stage");
+function fitStage(fitId: string, stageId: string, width: number): void {
+  const fit = document.getElementById(fitId);
+  const stage = document.getElementById(stageId);
   if (!fit || !stage) {
-    throw new Error("Missing hero stage");
+    throw new Error(`Missing stage ${stageId}`);
   }
   const apply = () => {
-    const scale = Math.min(fit.clientWidth / STAGE_WIDTH, 1);
+    const scale = Math.min(fit.clientWidth / width, 1);
     stage.style.transform = `scale(${scale})`;
     fit.style.height = `${stage.offsetHeight * scale}px`;
   };
@@ -19,10 +22,12 @@ function fitStage(): void {
   apply();
 }
 
-fitStage();
+fitStage("fit", "stage", HERO_STAGE_WIDTH);
+fitStage("over-fit", "over", OVER_STAGE_WIDTH);
 startHero().catch((error: unknown) => {
   console.error(error);
   document.getElementById("stage")?.classList.add("ready");
 });
+startRestartDemo().catch((error: unknown) => console.error(error));
 startStill().catch((error: unknown) => console.error(error));
 initMotion();
