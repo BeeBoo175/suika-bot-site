@@ -1,7 +1,26 @@
 .wrap {
-  max-width: 1060px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 5.5rem 1.5rem;
+  padding: 5rem var(--gutter);
+}
+
+/* every other section sits on a tinted band, so neighbouring sections never share a background */
+.band {
+  position: relative;
+  background: #ffe2df;
+  border-block: 3px solid rgba(255, 255, 255, 0.7);
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/ui/background.svg") repeat;
+  pointer-events: none;
+}
+
+.band .wrap {
+  position: relative;
 }
 
 .h {
@@ -51,6 +70,6 @@
 
 @media (max-width: 900px) {
   .wrap {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem var(--gutter);
   }
 }

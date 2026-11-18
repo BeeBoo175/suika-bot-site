@@ -100,45 +100,47 @@
         </div>
       </section>
 
-      <section class="wrap" id="overlay">
-        <h2 class="h"><img src="/fruit/cherry.png" alt="" />Drawn over the live game</h2>
-        <div class="split">
-          <div class="copy">
-            <p>
-              The bookmark reads the board from the running page and draws on a canvas above the game.
-              Four marks carry the advice.
-            </p>
-            <ul class="legend">
-              <li>
-                <svg viewBox="0 0 40 24"><line x1="20" y1="0" x2="20" y2="24" class="guide-line on" /></svg>
-                <div><b>Green line</b> The column to drop in.</div>
-              </li>
-              <li>
-                <svg viewBox="0 0 40 24"><line x1="20" y1="0" x2="20" y2="24" class="path-line on" /></svg>
-                <div><b>White dots</b> The simulated path from release to where the fruit stops.</div>
-              </li>
-              <li>
-                <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="9" class="ghost rest on" /></svg>
-                <div><b>Green circle</b> Where the fruit comes to rest.</div>
-              </li>
-              <li>
-                <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="9" class="ghost on" /></svg>
-                <div><b>Gold circle</b> The drop ends in a merge there.</div>
-              </li>
-            </ul>
-            <p>
-              A small panel sits in the corner of the page. It shows the score, the held and next fruit,
-              how many fruit are on the board, and the advised column as a share of the jar's width. A
-              meter shows how close the pile is to the line at the top, running from green to red.
-            </p>
+      <section class="band" id="overlay">
+        <div class="wrap">
+          <h2 class="h"><img src="/fruit/cherry.png" alt="" />Drawn over the live game</h2>
+          <div class="split">
+            <div class="copy">
+              <p>
+                The bookmark reads the board from the running page and draws on a canvas above the game.
+                Four marks carry the advice.
+              </p>
+              <ul class="legend">
+                <li>
+                  <svg viewBox="0 0 40 24"><line x1="20" y1="0" x2="20" y2="24" class="guide-line on" /></svg>
+                  <div><b>Green line</b> The column to drop in.</div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 40 24"><line x1="20" y1="0" x2="20" y2="24" class="path-line on" /></svg>
+                  <div><b>White dots</b> The simulated path from release to where the fruit stops.</div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="9" class="ghost rest on" /></svg>
+                  <div><b>Green circle</b> Where the fruit comes to rest.</div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="9" class="ghost on" /></svg>
+                  <div><b>Gold circle</b> The drop ends in a merge there.</div>
+                </li>
+              </ul>
+              <p>
+                A small panel sits in the corner of the page. It shows the score, the held and next fruit,
+                how many fruit are on the board, and the advised column as a share of the jar's width. A
+                meter shows how close the pile is to the line at the top, running from green to red.
+              </p>
+            </div>
+            <div class="jar-card"><div class="jar" id="still-jar"></div></div>
           </div>
-          <div class="jar-card"><div class="jar" id="still-jar"></div></div>
+          <ul class="chips">
+            <li><b>Autoplay</b> lets the model make the drops</li>
+            <li><b>Auto-restart</b> starts a new game after game over</li>
+            <li><b>Load model</b> opens an exported <code>.onnx</code> file</li>
+          </ul>
         </div>
-        <ul class="chips">
-          <li><b>Autoplay</b> lets the model make the drops</li>
-          <li><b>Auto-restart</b> starts a new game after game over</li>
-          <li><b>Load model</b> opens an exported <code>.onnx</code> file</li>
-        </ul>
       </section>
 
       <section class="wrap" id="move">

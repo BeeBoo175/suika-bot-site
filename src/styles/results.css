@@ -1,20 +1,3 @@
-.band {
-  position: relative;
-  background: #ffe2df;
-}
-
-.band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/ui/background.svg") repeat;
-  pointer-events: none;
-}
-
-.band .wrap {
-  position: relative;
-}
-
 .pills {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

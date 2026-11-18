@@ -11,6 +11,10 @@
   --rind-dark: #06702a;
   --gold-deep: #f2a81d;
   --card: #ffffff;
+  --page-max: 1180px;
+  --gutter: 1.5rem;
+  /* side padding that keeps full-width bars (nav, footer) on the same edges as the content column */
+  --page-pad: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
   --display: "Fredoka Variable", "Fredoka", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
