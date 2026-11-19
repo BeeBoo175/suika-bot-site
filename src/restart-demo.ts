@@ -2,6 +2,7 @@ import { createClock } from "./clock";
 import { required } from "./dom";
 import { JarView } from "./jar-view";
 import { REDUCED } from "./motion/observe";
+import { dangerColor, pileLevel } from "./playback";
 import { type FruitRow, loadRecording } from "./recording";
 
 const RECORDING_URL = "/recordings/game-over.json";
@@ -32,6 +33,7 @@ export async function startRestartDemo(): Promise<void> {
   const view = new JarView(required<HTMLElement>("#over-jar"), world);
   const scoreEl = required<HTMLElement>("#over-score");
   const panelText = required<HTMLElement>("#over-text");
+  const meterFill = required<HTMLElement>("#over-meter");
   const newGame = required<HTMLElement>("#over-new");
   const restartButton = required<HTMLElement>("#over-restart");
 
@@ -57,6 +59,9 @@ export async function startRestartDemo(): Promise<void> {
       });
     const landed = falling.filter((fruit) => now >= fruit.startedAt + fruit.duration).length;
     score = Math.round((finalScore * landed) / Math.max(board.length + 1, 1));
+    const level = pileLevel(rows, world);
+    meterFill.style.width = `${Math.max(level * 100, 2)}%`;
+    meterFill.style.background = dangerColor(level);
     view.setRows(rows, false);
     renderPanel(rows.length);
   };

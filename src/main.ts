@@ -5,7 +5,7 @@ import { startStill } from "./still";
 
 /** These match the widths of .stage in stage.css and .over in how.css. */
 const HERO_STAGE_WIDTH = 700;
-const OVER_STAGE_WIDTH = 700;
+const OVER_STAGE_WIDTH = 760;
 
 function fitStage(fitId: string, stageId: string, width: number): void {
   const fit = document.getElementById(fitId);

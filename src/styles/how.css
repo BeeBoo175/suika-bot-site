@@ -56,8 +56,8 @@
 
 .over {
   position: relative;
-  width: 700px;
-  height: 600px;
+  width: 760px;
+  height: 624px;
   transform-origin: top left;
 }
 
@@ -65,7 +65,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 10px;
+  top: 12px;
   margin: 0;
   text-align: center;
   font-size: 46px;
@@ -89,7 +89,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 470px;
+  top: 472px;
   display: flex;
   flex-direction: column;
   align-items: center;
