@@ -63,6 +63,20 @@
   transition-delay: 0s, var(--d, 0ms), var(--d, 0ms), var(--d, 0ms);
 }
 
+.rv.btn {
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    filter 0.15s,
+    opacity 0.5s ease,
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rv.btn.in {
+  transition-delay: 0s, 0s, 0s, var(--d, 0ms), var(--d, 0ms), var(--d, 0ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
