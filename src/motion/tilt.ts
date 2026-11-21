@@ -1,6 +1,6 @@
 import { REDUCED } from "./observe";
 
-const TILT_SELECTOR = ".step .card, .pill, .jar-card";
+const TILT_SELECTOR = ".step .card, .pill, .how-item, .chips li, .legend svg";
 const PERSPECTIVE_PX = 800;
 const MAX_TILT_X_DEG = 8;
 const MAX_TILT_Y_DEG = 10;
