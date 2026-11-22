@@ -99,6 +99,9 @@
 }
 
 .ovl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   margin-top: 6px;
   padding: 6px 8px;
@@ -124,4 +127,63 @@
 .ovl-btn:active {
   filter: brightness(0.92);
   transform: translateY(1px);
+}
+
+@media (max-width: 900px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+  }
+
+  .stage .jar {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(240px, 64%);
+  }
+
+  .bubble {
+    left: min(calc(50% + min(120px, 32%) + 12px), calc(100% - 48px));
+    top: 2rem;
+    width: 48px;
+    height: 48px;
+  }
+
+  .bubble img {
+    width: 22px;
+  }
+
+  .score {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    margin-top: 0.65rem;
+    height: 38px;
+    font-size: 21px;
+  }
+
+  .ovl {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 0.85rem;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  #ovl-text {
+    min-height: 7em;
+  }
+
+  .ovl-btn {
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
 }
