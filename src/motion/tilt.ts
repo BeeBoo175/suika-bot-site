@@ -7,7 +7,7 @@ const MAX_TILT_Y_DEG = 10;
 const LIFT_PX = 3;
 
 export function initTilt(): void {
-  if (REDUCED) {
+  if (REDUCED || window.matchMedia("(hover: none)").matches) {
     return;
   }
   for (const el of document.querySelectorAll<HTMLElement>(TILT_SELECTOR)) {
