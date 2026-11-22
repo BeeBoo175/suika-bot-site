@@ -9,7 +9,7 @@ function item(fruit: Fruit, index: number): string {
 }
 
 const RUN_HTML =
-  ALL_FRUITS.map(item).join('<i class="arrow">&rsaquo;</i>') + '<img class="seam" src="/ui/star.png" alt="" />';
+  ALL_FRUITS.map(item).join('<i class="arrow" aria-hidden="true">&rsaquo;</i>') + '<img class="seam" src="/ui/star.png" alt="" />';
 
 /** The strip repeats the run until it covers the viewport with one run to spare, then slides exactly one run, so the loop is seamless at any width. */
 export function initTicker(): void {

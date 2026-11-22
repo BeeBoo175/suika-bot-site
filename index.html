@@ -15,9 +15,10 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header class="nav">
       <a class="brand" href="#top"><img src="/fruit/watermelon.png" alt="" />Suika Bot</a>
-      <nav>
+      <nav aria-label="Primary">
         <a href="#how"><img src="/fruit/peach.png" alt="" />How it works</a>
         <a href="#overlay"><img src="/fruit/cherry.png" alt="" />Overlay</a>
         <a href="#move"><img src="/fruit/strawberry.png" alt="" />One move</a>
@@ -27,7 +28,7 @@
       </nav>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
         <div class="seeds"></div>
         <div class="hero-in">
@@ -62,7 +63,7 @@
         </svg>
       </section>
 
-      <div class="chain" aria-label="Merge order, with the points two of each fruit are worth"><div class="chain-track" id="chain"></div></div>
+      <div class="chain" role="region" aria-label="Merge order, with the points two of each fruit are worth"><div class="chain-track" id="chain"></div></div>
 
       <section class="wrap" id="how">
         <h2 class="h"><img src="/fruit/peach.png" alt="" />How it works</h2>
@@ -112,19 +113,19 @@
               </p>
               <ul class="legend">
                 <li>
-                  <svg viewBox="0 0 40 24"><line x1="20" y1="0" x2="20" y2="24" class="guide-line on" /></svg>
+                  <svg viewBox="0 0 40 24" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="24" class="guide-line on" /></svg>
                   <div><b>Green line</b> The column to drop in.</div>
                 </li>
                 <li>
-                  <svg viewBox="0 0 40 24"><line x1="20" y1="0" x2="20" y2="24" class="path-line on" /></svg>
+                  <svg viewBox="0 0 40 24" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="24" class="path-line on" /></svg>
                   <div><b>White dots</b> The simulated path from release to where the fruit stops.</div>
                 </li>
                 <li>
-                  <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="9" class="ghost rest on" /></svg>
+                  <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="20" cy="12" r="9" class="ghost rest on" /></svg>
                   <div><b>Green circle</b> Where the fruit comes to rest.</div>
                 </li>
                 <li>
-                  <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="9" class="ghost on" /></svg>
+                  <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="20" cy="12" r="9" class="ghost on" /></svg>
                   <div><b>Gold circle</b> The drop ends in a merge there.</div>
                 </li>
               </ul>
@@ -213,8 +214,9 @@
         <p class="sub">Identical sequences, results with intervals. Experiments stop themselves when clearly worse.</p>
         <div class="table-wrap">
           <table>
+            <caption class="sr-only">Experiment comparison results</caption>
             <thead>
-              <tr><th></th><th>Experiment</th><th>Breakthrough vs reference</th><th>Verdict</th></tr>
+              <tr><th scope="col"><span class="sr-only">Fruit</span></th><th scope="col">Experiment</th><th scope="col">Breakthrough vs reference</th><th scope="col">Verdict</th></tr>
             </thead>
             <tbody>
               <tr><td><img src="/fruit/peach.png" alt="" /></td><td>e12b-stages3</td><td>+0.037 [+0.004, +0.073]</td><td><span class="chip good">clearly better</span></td></tr>
