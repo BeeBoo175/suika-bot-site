@@ -44,12 +44,16 @@ export async function startHero(): Promise<void> {
   };
   paintToggle(autoplayButton, AUTOPLAY_ON);
   paintToggle(restartButton, RESTART_ON);
+  autoplayButton.setAttribute("aria-pressed", "true");
+  restartButton.setAttribute("aria-pressed", "true");
   autoplayButton.addEventListener("click", () => {
     autoplay = !autoplay;
+    autoplayButton.setAttribute("aria-pressed", String(autoplay));
     paintToggle(autoplayButton, autoplay ? AUTOPLAY_ON : AUTOPLAY_OFF);
   });
   restartButton.addEventListener("click", () => {
     autoRestart = !autoRestart;
+    restartButton.setAttribute("aria-pressed", String(autoRestart));
     paintToggle(restartButton, autoRestart ? RESTART_ON : RESTART_OFF);
   });
 

@@ -33,14 +33,26 @@ export function initAnchors(): void {
   const behavior = REDUCED ? "auto" : "smooth";
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
     link.addEventListener("click", (event) => {
+      if (link.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        return;
+      }
       const hash = link.getAttribute("href") ?? "#";
       event.preventDefault();
       if (hash === "#" || hash === "#top") {
         scrollTo({ top: 0, behavior });
         history.replaceState(null, "", location.pathname + location.search);
+        document.getElementById("top")?.focus({ preventScroll: true });
         return;
       }
-      document.querySelector(hash)?.scrollIntoView({ behavior, block: "start" });
+      const target = document.querySelector<HTMLElement>(hash);
+      if (target) {
+        target.scrollIntoView({ behavior, block: "start" });
+        if (!target.hasAttribute("tabindex")) {
+          target.setAttribute("tabindex", "-1");
+        }
+        target.focus({ preventScroll: true });
+      }
       history.replaceState(null, "", hash);
     });
   }

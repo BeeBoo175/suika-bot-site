@@ -85,6 +85,8 @@
     transition: none !important;
   }
 
+  .js .rv,
+  .js .stage,
   .rv,
   .step,
   .landing,
