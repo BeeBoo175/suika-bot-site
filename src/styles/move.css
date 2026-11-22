@@ -158,13 +158,18 @@
 }
 
 @media (max-width: 900px) {
+  .drop {
+    padding-bottom: 96px;
+  }
+
   .drop::before {
-    left: 21px;
+    left: 28px;
+    bottom: 64px;
   }
 
   .step {
-    grid-template-columns: 42px 1fr;
-    gap: 0.9rem;
+    grid-template-columns: 56px 1fr;
+    gap: 0.6rem;
   }
 
   .step .num,
@@ -179,12 +184,13 @@
   }
 
   .landing {
-    left: 21px;
-    width: 96px;
-    height: 96px;
+    left: 28px;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 72px;
   }
 
   .landing img {
-    width: 50px;
+    width: 40px;
   }
 }

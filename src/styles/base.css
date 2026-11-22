@@ -30,11 +30,18 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--ink);
   background: var(--cream);
   font-family: "Nunito Variable", "Nunito", system-ui, sans-serif;
   font-size: 17.5px;
   line-height: 1.62;
+}
+
+@media (max-width: 900px) {
+  body {
+    font-size: 16px;
+  }
 }
 
 a {

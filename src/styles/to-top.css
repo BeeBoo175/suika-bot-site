@@ -2,7 +2,7 @@
 .to-top {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.25rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 30;
   display: grid;
   place-items: center;

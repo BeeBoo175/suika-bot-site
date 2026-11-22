@@ -19,7 +19,7 @@
   gap: 0.5rem;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 3rem;
+  font-size: clamp(2.1rem, 8vw, 3rem);
   line-height: 1.1;
   color: #fff;
   text-shadow: 0 3px 0 rgba(130, 80, 0, 0.4);
@@ -118,10 +118,14 @@
 @media (max-width: 900px) {
   .pills {
     grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin: 1.4rem 0 1.8rem;
   }
 
   .gauge {
     grid-template-columns: 1fr 64px;
+    row-gap: 0.65rem;
+    column-gap: 1rem;
   }
 
   .gauge label {

@@ -30,3 +30,13 @@
 .steps li {
   padding: 0.2rem 0;
 }
+
+@media (max-width: 900px) {
+  .install {
+    border-radius: 36px 36px 0 0;
+  }
+
+  .steps {
+    margin-bottom: 1.4rem;
+  }
+}

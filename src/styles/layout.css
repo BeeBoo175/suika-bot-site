@@ -70,6 +70,14 @@
 
 @media (max-width: 900px) {
   .wrap {
-    padding: 3.5rem var(--gutter);
+    padding: 2.8rem var(--gutter);
+  }
+
+  .h {
+    margin-bottom: 1.25rem;
+  }
+
+  .h img {
+    width: 40px;
   }
 }
