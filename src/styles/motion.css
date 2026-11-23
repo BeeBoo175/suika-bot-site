@@ -8,16 +8,17 @@
   transition: opacity 0.3s ease;
 }
 
-.js :is(.h, .sub, .copy p, .how-item, .play-card, .legend li, .jar-card, .chips li, .pill, .gauge, .note, .table-wrap, .steps li, .install .btn) {
+.js main > section:not(.hero) {
   opacity: 0;
-  translate: 0 28px;
-  scale: 0.97;
+  translate: 0 18px;
+  transition:
+    opacity 0.45s ease,
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.js .rv.in {
+.js main > section.in {
   opacity: 1;
   translate: 0 0;
-  scale: 1;
 }
 
 .js .stage {
@@ -29,54 +30,6 @@
   opacity: 1;
 }
 
-.rv {
-  opacity: 0;
-  translate: 0 28px;
-  scale: 0.97;
-  transition:
-    opacity 0.5s ease,
-    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.rv.in {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-  transition-delay: var(--d, 0ms);
-}
-
-.tilt {
-  transition: transform 0.12s ease-out;
-  will-change: transform;
-}
-
-.rv.tilt {
-  transition:
-    transform 0.12s ease-out,
-    opacity 0.5s ease,
-    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.rv.tilt.in {
-  transition-delay: 0s, var(--d, 0ms), var(--d, 0ms), var(--d, 0ms);
-}
-
-.rv.btn {
-  transition:
-    transform 0.08s,
-    box-shadow 0.08s,
-    filter 0.15s,
-    opacity 0.5s ease,
-    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.rv.btn.in {
-  transition-delay: 0s, 0s, 0s, var(--d, 0ms), var(--d, 0ms), var(--d, 0ms);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -85,9 +38,8 @@
     transition: none !important;
   }
 
-  .js .rv,
+  .js main > section,
   .js .stage,
-  .rv,
   .step,
   .landing,
   .landing img {

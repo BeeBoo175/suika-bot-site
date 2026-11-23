@@ -1,6 +1,6 @@
-import { REDUCED, clamp, observeToggle } from "./observe";
+import { REDUCED, clamp, observeOnce } from "./observe";
 
-const COUNT_UP_MS = 1300;
+const COUNT_UP_MS = 1100;
 
 function easeOut(t: number): number {
   return 1 - (1 - t) ** 3;
@@ -12,6 +12,10 @@ export function initCounters(): void {
     if (!textNode?.textContent) {
       continue;
     }
+    // only whole numbers count up; a figure such as "60.0%" or "+13.7" is shown as written
+    if (!/^[\d,]+$/.test(textNode.textContent.trim())) {
+      continue;
+    }
     const target = Number(textNode.textContent.replace(/,/g, ""));
     const span = document.createElement("span");
     span.textContent = textNode.textContent;
@@ -20,28 +24,16 @@ export function initCounters(): void {
       continue;
     }
     span.textContent = "0";
-    let run = 0;
-    observeToggle(
-      [bold],
-      () => {
-        const mine = ++run;
-        const started = performance.now();
-        const tick = (now: number) => {
-          if (mine !== run) {
-            return;
-          }
-          const t = clamp((now - started) / COUNT_UP_MS, 0, 1);
-          span.textContent = Math.round(target * easeOut(t)).toLocaleString("en-US");
-          if (t < 1) {
-            requestAnimationFrame(tick);
-          }
-        };
-        requestAnimationFrame(tick);
-      },
-      () => {
-        run += 1;
-        span.textContent = "0";
-      },
-    );
+    observeOnce([bold], () => {
+      const started = performance.now();
+      const tick = (now: number) => {
+        const t = clamp((now - started) / COUNT_UP_MS, 0, 1);
+        span.textContent = Math.round(target * easeOut(t)).toLocaleString("en-US");
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        }
+      };
+      requestAnimationFrame(tick);
+    }, 0.2, "0px 0px -8% 0px");
   }
 }

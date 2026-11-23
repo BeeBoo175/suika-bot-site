@@ -39,11 +39,6 @@
   height: auto;
   filter: drop-shadow(0 4px 0 rgba(74, 15, 38, 0.18));
   animation: bob 3.2s ease-in-out infinite alternate;
-  transition: scale 0.2s;
-}
-
-.h:hover img {
-  scale: 1.18;
 }
 
 .h.light {

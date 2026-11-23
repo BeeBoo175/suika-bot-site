@@ -82,7 +82,7 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  translate: 50% -50%;
+  translate: 0 -50%;
   filter: drop-shadow(0 3px 0 rgba(74, 15, 38, 0.2));
   transition: rotate 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -97,10 +97,6 @@
 
 .gauge:nth-child(2) .cap img {
   animation-delay: -1.2s;
-}
-
-.gauge:hover .cap img {
-  scale: 1.14;
 }
 
 @keyframes fruit-wiggle {

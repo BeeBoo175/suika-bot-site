@@ -8,7 +8,6 @@ import { initTicker } from "./ticker";
 import { initTickerDrag } from "./ticker-drag";
 import { initTickerMerge } from "./ticker-merge";
 import { initTickerTip } from "./ticker-tip";
-import { initTilt } from "./tilt";
 import { initToTop } from "./to-top";
 
 export function initMotion(): void {
@@ -19,7 +18,6 @@ export function initMotion(): void {
   initReveals();
   initCounters();
   initGauges();
-  initTilt();
   initDropPath();
   initNavSpy();
   initParallax();
