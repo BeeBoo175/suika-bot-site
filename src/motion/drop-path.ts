@@ -4,10 +4,10 @@ const LAND_AT = 0.95;
 /** Must match the fall delay and duration in move.css. */
 const FALL_DELAY_MS = 200;
 const FALL_MS = 600;
-const READING_LINE = 0.65;
+const READING_LINE = 0.8;
 /** The dotted line stops this far above the section's bottom, where the landing circle sits. */
 const LANDING_RESERVE_PX = 100;
-const STEP_LEAD_PX = 24;
+const STEP_LEAD_PX = 0;
 
 export function initDropPath(): void {
   const drop = document.querySelector<HTMLElement>(".drop");
