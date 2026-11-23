@@ -1,5 +1,6 @@
 import { startHero } from "./hero";
 import { initMotion } from "./motion";
+import { initMobileNotice } from "./mobile-notice";
 import { startRestartDemo } from "./restart-demo";
 import { startStill } from "./still";
 
@@ -40,3 +41,4 @@ startHero().catch((error: unknown) => {
 startRestartDemo().catch((error: unknown) => console.error(error));
 startStill().catch((error: unknown) => console.error(error));
 initMotion();
+initMobileNotice();
