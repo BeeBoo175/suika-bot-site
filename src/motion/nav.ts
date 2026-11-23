@@ -57,3 +57,29 @@ export function initAnchors(): void {
     });
   }
 }
+
+export function initMenu(): void {
+  const header = document.querySelector<HTMLElement>(".nav");
+  const toggle = header?.querySelector<HTMLButtonElement>(".nav-toggle");
+  if (!header || !toggle) {
+    return;
+  }
+  const setOpen = (open: boolean) => {
+    header.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setOpen(!header.classList.contains("open")));
+  header.querySelectorAll("nav a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target as Node)) {
+      setOpen(false);
+    }
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  matchMedia("(min-width: 901px)").addEventListener("change", () => setOpen(false));
+}
