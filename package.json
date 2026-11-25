@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "sync:bot": "node tools/sync-bot.mjs",
     "record": "node tools/run-record.mjs"
   },
   "devDependencies": {
