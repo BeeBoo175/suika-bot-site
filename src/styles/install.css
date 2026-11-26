@@ -31,6 +31,98 @@
   padding: 0.2rem 0;
 }
 
+.install-lead {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+
+.install-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  margin: 0 0 1rem;
+}
+
+.btn-quiet {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 2px dashed rgba(234, 251, 233, 0.6);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: #eafbe9;
+  cursor: pointer;
+}
+
+.btn-quiet:active {
+  transform: translateY(2px);
+}
+
+.btn-quiet:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.install-note {
+  color: #cfeccc;
+}
+
+.install-note:not(:empty) {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 16px;
+  background: var(--gold-deep);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #4a2a00;
+}
+
+.install-note.flash {
+  animation: install-flash 0.7s ease-out 2;
+}
+
+.btn.flash {
+  animation: install-shake 0.45s ease-in-out;
+}
+
+@keyframes install-flash {
+  0%,
+  100% {
+    background: var(--gold-deep);
+    transform: scale(1);
+  }
+
+  50% {
+    background: #fff3c4;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes install-shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  25% {
+    translate: -6px 0;
+  }
+
+  75% {
+    translate: 6px 0;
+  }
+}
+
+.install kbd {
+  padding: 0.05rem 0.4rem;
+  border: 2px solid rgba(234, 251, 233, 0.5);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
 @media (max-width: 900px) {
   .install {
     border-radius: 36px 36px 0 0;

@@ -1,3 +1,4 @@
+import { initBookmark } from "./bookmark";
 import { startHero } from "./hero";
 import { initMotion } from "./motion";
 import { initMobileNotice } from "./mobile-notice";
@@ -41,4 +42,5 @@ startHero().catch((error: unknown) => {
 startRestartDemo().catch((error: unknown) => console.error(error));
 startStill().catch((error: unknown) => console.error(error));
 initMotion();
+initBookmark();
 initMobileNotice();

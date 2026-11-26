@@ -38,6 +38,10 @@ export function initAnchors(): void {
         return;
       }
       const hash = link.getAttribute("href") ?? "#";
+      // the install button's address is set to the bookmark's script after this runs, so it is no anchor
+      if (!hash.startsWith("#")) {
+        return;
+      }
       event.preventDefault();
       if (hash === "#" || hash === "#top") {
         scrollTo({ top: 0, behavior });

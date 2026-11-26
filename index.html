@@ -39,7 +39,7 @@
             <h1>A bot that plays Suika World.</h1>
             <p class="lede">A bookmark that plays suika.world for you. A trained model reads the board, picks each column and drops the fruit.</p>
             <div class="actions">
-              <a class="btn btn-green" href="#install">Get the bookmark</a>
+              <a class="btn btn-green" href="#install">Try the bot</a>
             </div>
           </div>
 
@@ -235,12 +235,16 @@
       <section class="install" id="install">
         <div class="wrap">
           <h2 class="h light"><img src="/fruit/apple.png" alt="" />Add the bookmark</h2>
-          <ol class="steps">
-            <li>Drag the button to your bookmarks bar.</li>
-            <li>Open a game on suika.world.</li>
-            <li>Click the bookmark.</li>
+          <ol class="steps" id="bookmark-steps">
+            <li>Show your bookmarks bar. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</li>
+            <li>Drag the green Suika Bot button onto the bar.</li>
+            <li>Open a game on suika.world and click the bookmark.</li>
           </ol>
-          <a class="btn btn-green" href="#" aria-disabled="true">Suika Bot</a>
+          <p class="install-row">
+            <a class="btn btn-green" id="bookmark" href="#" draggable="true" aria-disabled="true">Suika Bot</a>
+            <button class="btn-quiet" id="bookmark-copy" type="button">Can't drag? Copy the link</button>
+          </p>
+          <p class="note install-note" id="bookmark-status" role="status"></p>
         </div>
       </section>
     </main>
