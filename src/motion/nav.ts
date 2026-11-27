@@ -1,6 +1,9 @@
 import { REDUCED } from "./observe";
 
-const SECTION_IDS = ["how", "overlay", "move", "results", "tests", "install"];
+/** The sections are whatever the nav links to on this page, so each page has its own set. */
+const SECTION_IDS = [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a[href^="#"]')].map((link) =>
+  link.getAttribute("href")!.slice(1),
+);
 const CURRENT_LINE = 0.35;
 
 /** The hash is only rewritten on scroll, never on load, so opening a link with a hash still lands on it. */

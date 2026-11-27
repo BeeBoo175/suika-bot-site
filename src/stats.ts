@@ -1,0 +1,27 @@
+import { initMobileNotice } from "./mobile-notice";
+import { initCounters } from "./motion/counters";
+import { initDropPath } from "./motion/drop-path";
+import { initGauges } from "./motion/gauges";
+import { initAnchors, initMenu, initNavSpy } from "./motion/nav";
+import { initParallax } from "./motion/parallax";
+import { initReveals } from "./motion/reveal";
+import { initTicker } from "./motion/ticker";
+import { initTickerDrag } from "./motion/ticker-drag";
+import { initTickerMerge } from "./motion/ticker-merge";
+import { initTickerTip } from "./motion/ticker-tip";
+import { initToTop } from "./motion/to-top";
+
+initTicker();
+initTickerTip();
+initTickerDrag();
+initTickerMerge();
+initReveals();
+initCounters();
+initGauges();
+initDropPath();
+initNavSpy();
+initMenu();
+initParallax();
+initToTop();
+initAnchors();
+initMobileNotice();

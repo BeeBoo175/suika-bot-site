@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stats for nerds · Suika Bot</title>
+    <meta
+      name="description"
+      content="How Suika Bot is built and how seven ways of training it compare: architecture, why the trainer uses Rust, charts of the results and what did not work."
+    />
+    <link rel="icon" href="/fruit/watermelon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="nav">
+      <a class="brand" href="/"><img src="/fruit/watermelon.png" alt="" />Suika Bot</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-links" aria-label="Primary">
+        <a href="#short"><img src="/fruit/peach.png" alt="" />Findings</a>
+        <a href="#champion"><img src="/fruit/grape.png" alt="" />Results</a>
+        <a href="#built"><img src="/fruit/cherry.png" alt="" />Pipeline</a>
+        <a href="#rust"><img src="/icons/rust.svg" alt="" />Rust</a>
+        <a href="#recipes"><img src="/fruit/strawberry.png" alt="" />Recipes</a>
+        <a href="#decisions"><img src="/fruit/orange.png" alt="" />Decisions</a>
+        <a href="#tried"><img src="/fruit/persimmon.png" alt="" />Experiments</a>
+      </nav>
+    </header>
+
+    <main id="top" tabindex="-1">
+      <section class="hero nerd-hero">
+        <div class="seeds"></div>
+        <div class="hero-in">
+          <div class="hero-copy">
+            <h1>Stats for nerds.</h1>
+            <p class="lede">How Suika Bot is built, and how seven ways of training it compare.</p>
+            <div class="actions">
+              <a class="btn btn-green" href="#champion">See the numbers</a>
+            </div>
+          </div>
+          <div class="nerd-art" aria-hidden="true">
+            <img class="a1" src="/fruit/watermelon.png" alt="" />
+            <img class="a2" src="/fruit/pineapple.png" alt="" />
+            <img class="a3" src="/fruit/cherry.png" alt="" />
+            <img class="a4" src="/fruit/grape.png" alt="" />
+          </div>
+        </div>
+        <svg class="rind" viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 22 Q360 -6 720 22 T1440 22 T2160 22 T2880 22 V80 H0Z" fill="#fff6f3" />
+          <path d="M0 34 Q360 6 720 34 T1440 34 T2160 34 T2880 34 V80 H0Z" fill="#9be58f" />
+          <path d="M0 46 Q360 18 720 46 T1440 46 T2160 46 T2880 46 V80 H0Z" fill="#0d9a3b" />
+          <path d="M0 62 Q360 34 720 62 T1440 62 T2160 62 T2880 62 V80 H0Z" fill="#06702a" />
+          <path d="M0 70 Q360 44 720 70 T1440 70 T2160 70 T2880 70 V80 H0Z" fill="#fff3f1" />
+        </svg>
+      </section>
+
+      <div class="chain" role="region" aria-label="Merge order, with the points two of each fruit are worth"><div class="chain-track" id="chain"></div></div>
+
+      <section class="wrap" id="short">
+        <h2 class="h"><img src="/fruit/peach.png" alt="" />Key findings</h2>
+        <ul class="plain tldr">
+          <li><strong class="hl">60%</strong> of 1,536 held-out games pass 5,500 points, the second watermelon, with a mean score of <strong class="hl">7,519</strong> and a top score of <strong class="hl">26,790</strong>. The reference recipe gets <strong class="hl-bad">46.6%</strong>.</li>
+          <li>Looking two drops ahead added <strong class="hl">535 points a game</strong>, and teaching the network what the search found added <strong class="hl">269 more</strong>.</li>
+          <li>More self-play and longer training helped every time: <strong class="hl">+14 points</strong> for <strong class="hl-cost">4.3&times; the hours</strong>. Longer training probably has more to give.</li>
+          <li>The Rust training engine plays <strong class="hl">1.9&times;</strong> the drops an hour of Node workers.</li>
+          <li>Copying 200 expert games is only a start: it survives <strong class="hl">185 drops</strong> against <strong class="hl-bad">127</strong> for random play.</li>
+        </ul>
+      </section>
+
+      <section class="wrap" id="champion">
+        <h2 class="h"><img src="/fruit/grape.png" alt="" />The model I picked</h2>
+        <p class="sub">
+          I picked the recipe <code>avg-r400-g16</code> and tested it once on <strong class="hl">1,536 games</strong> it had never seen, 512 for each
+          of its three training runs.
+        </p>
+        <div class="pills pills-four">
+          <div class="pill"><b>60.0%<img src="/ui/star.png" alt="" /></b><span>of games past 5,500 points</span></div>
+          <div class="pill"><b>7,519<img src="/ui/star.png" alt="" /></b><span>mean score</span></div>
+          <div class="pill"><b>6,953<img src="/ui/star.png" alt="" /></b><span>median score</span></div>
+          <div class="pill"><b>26,790<img src="/ui/star.png" alt="" /></b><span>top score in 1,536 games</span></div>
+        </div>
+        <ul class="chips">
+          <li><b>63.7 / 56.6 / 59.6%</b> for its three runs</li>
+          <li><b>55.4% to 64.5%</b> 95% interval</li>
+          <li><b>7.9%</b> of games past 15,000</li>
+        </ul>
+      </section>
+
+      <section class="band" id="built">
+        <div class="wrap">
+          <h2 class="h"><img src="/fruit/cherry.png" alt="" />How it is built</h2>
+          <p class="sub">
+            One copy of the game's physics is shared by both halves. The browser half reads the live game and draws the
+            advice. The training half plays the same game in bulk and teaches a network.
+          </p>
+          <ol class="stages" aria-label="Training pipeline">
+            <li>
+              <img src="/fruit/cherry.png" alt="" />
+              <div>
+                <h3>Expert replays</h3>
+                <p><strong class="hl">200 recorded games</strong> from top players, 100 solo and 100 co-op.</p>
+                <p class="why">It is the only human data there is. 200 games is too few to beat the experts, so it is only used to get started.</p>
+              </div>
+            </li>
+            <li>
+              <img src="/fruit/strawberry.png" alt="" />
+              <div>
+                <h3>Imitation</h3>
+                <p>The network is shown each board from those games and learns to pick the column the player picked.</p>
+                <p class="why">A network that knows nothing plays so badly that practising teaches it very little. After this step it survives about <strong class="hl">185 drops</strong>, where random drops survive about <strong class="hl-bad">127</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <img src="/fruit/grape.png" alt="" />
+              <div>
+                <h3>Warm-up</h3>
+                <p>It plays games against itself and learns from the scores.</p>
+                <p class="why">Expert games only show the boards experts end up in. Playing itself covers the messy boards the bot creates when it makes mistakes.</p>
+              </div>
+            </li>
+            <li>
+              <img src="/fruit/orange.png" alt="" />
+              <div>
+                <h3>Distillation</h3>
+                <p>A search tries each drop in a simulated copy of the game, looks two drops ahead and picks the best one. The network then learns from the search's choices.</p>
+                <p class="why">The search plays better than the plain network but takes <strong class="hl-cost">about four times as long</strong>. Training the network on its choices improved the network's own picks by <strong class="hl">269 points a game</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <img src="/fruit/persimmon.png" alt="" />
+              <div>
+                <h3>ONNX file</h3>
+                <p>The finished network is saved as an ONNX file, a standard format for models.</p>
+                <p class="why">It is a file of numbers, so a web page can run it directly.</p>
+              </div>
+            </li>
+            <li>
+              <img src="/fruit/watermelon.png" alt="" />
+              <div>
+                <h3>Overlay</h3>
+                <p>The bookmark loads the file in the game page and draws the advice on top of the game.</p>
+                <p class="why">The overlay has a single slot where a model plugs in, which keeps the training code out of the page.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="note">Each stage's fruit is one size up from the last, as in the merge chain.</p>
+          <h3 class="built-h">What went into the chosen model</h3>
+          <ul class="plain">
+            <li>200 recorded games from top players, which give <strong class="hl">171,882</strong> board and move examples for the first step.</li>
+            <li><strong class="hl">14.7 million</strong> self-play drops on the game's exact engine, in 400 rounds of 16 games each.</li>
+            <li>A network of about <strong class="hl">5.4 million</strong> parameters, written in PyTorch with Python and NumPy.</li>
+            <li>About <strong class="hl-cost">26 hours</strong> on a rented GPU for each of three runs.</li>
+            <li><strong class="hl">512</strong> comparison games to rank the recipes, and <strong class="hl">1,536</strong> reserved games for the final test.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="rust">
+        <h2 class="h"><img src="/icons/rust.svg" alt="" />Why the trainer uses Rust</h2>
+        <p class="sub">
+          The browser has to run the game's own physics, which is JavaScript. Training needs millions of games, which is
+          a different job, so it gets its own engine.
+        </p>
+        <div class="vs">
+          <div class="vs-col">
+            <h3><img src="/icons/ts.svg" alt="" />TypeScript engine</h3>
+            <p class="role">Used in the browser, and as the reference</p>
+            <p>
+              It runs on the game's own Rapier module, so the overlay sees exactly what the game does. Using it for
+              training meant a pool of Node processes, each with its own memory, feeding a Python trainer.
+            </p>
+          </div>
+          <div class="vs-col">
+            <h3><img src="/icons/rust.svg" alt="" />Rust engine</h3>
+            <p class="role">Used for training</p>
+            <p>
+              A one-to-one port of the same game loop. Every game runs as a thread inside the trainer's own process
+              and a whole batch of moves comes back at once. There are no worker processes to size, feed or restart.
+            </p>
+          </div>
+        </div>
+        <div class="pills pills-two">
+          <div class="pill"><b>1.9&times;</b><span>drops an hour, Rust against Node</span></div>
+          <div class="pill"><b>23.9M</b><span>drops an hour on the Rust engine</span></div>
+        </div>
+        <figure class="chart">
+          <figcaption>
+            <h3>The Rust engine plays about twice as many drops an hour</h3>
+            <p><strong class="hl">23.9 million</strong> drops an hour against <strong class="hl-bad">12.4 million</strong>, <strong class="hl">1.9 times</strong> as many.</p>
+          </figcaption>
+          <div class="gauges bench">
+            <div class="gauge">
+              <label>Node workers</label>
+              <div class="track"><i data-width="49.6"><span class="cap"><img src="/icons/ts.svg" alt="" /></span></i></div>
+              <b>12.4M</b>
+            </div>
+            <div class="gauge">
+              <label>Rust engine</label>
+              <div class="track"><i data-width="95.6"><span class="cap"><img src="/icons/rust.svg" alt="" /></span></i></div>
+              <b>23.9M</b>
+            </div>
+          </div>
+          <p class="note">
+            Drops played per hour, measured on my desktop with 22 workers or threads, random columns on an empty board,
+            60 seconds each and one run per engine. The Rust pool cannot start from a late-game board with this tool, so
+            only the empty board is compared.
+          </p>
+        </figure>
+        <ul class="plain">
+          <li>The Rust port reproduces the first 900 drops of a recorded 30,732-point game exactly, including stopping and resuming.</li>
+          <li>The Node workers still work when the Rust build is missing.</li>
+          <li>Only the TypeScript engine ever ships to the browser.</li>
+        </ul>
+      </section>
+
+      <section class="band" id="recipes">
+        <div class="wrap">
+          <h2 class="h"><img src="/fruit/peach.png" alt="" />Seven training recipes</h2>
+          <p class="sub">
+            Same network, same warm-up. Only the recipe changes. Each one was trained three times from scratch and
+            played the same 512 fruit sequences.
+          </p>
+          <dl class="key">
+            <dt>r200, r400</dt>
+            <dd>Rounds of learning. A round is a batch of games followed by one learning step, so r400 trains twice as long as r200.</dd>
+            <dt>g4, g8, g16</dt>
+            <dd>Self-play games in each round.</dd>
+            <dt>avg</dt>
+            <dd>The size of each learning step shrinks over time and the final weights are averaged.</dd>
+          </dl>
+
+          <div class="pills pills-two">
+            <div class="pill"><b>+13.7<img src="/ui/star.png" alt="" /></b><span>points over the reference recipe</span></div>
+            <div class="pill"><b>4.3&times;</b><span>the hours a run for that gain</span></div>
+          </div>
+          <figure class="chart">
+            <figcaption>
+              <h3>More compute gives a higher score, with smaller gains</h3>
+              <p>The reference takes <strong class="hl-cost">6 hours</strong> a run. The best recipe takes <strong class="hl-cost">26 hours</strong> and gains about <strong class="hl">14 points</strong>.</p>
+            </figcaption>
+            <div class="chart-wide"><svg viewBox="0 0 780 470" role="img" aria-label="Score against hours per run for seven recipes">
+<line class="grid" x1="76" x2="730" y1="372" y2="372"/>
+<text class="ax" x="64" y="377" text-anchor="end">30%</text>
+<line class="grid" x1="76" x2="730" y1="281.7" y2="281.7"/>
+<text class="ax" x="64" y="286.7" text-anchor="end">40%</text>
+<line class="grid" x1="76" x2="730" y1="191.4" y2="191.4"/>
+<text class="ax" x="64" y="196.4" text-anchor="end">50%</text>
+<line class="grid" x1="76" x2="730" y1="101.1" y2="101.1"/>
+<text class="ax" x="64" y="106.1" text-anchor="end">60%</text>
+<text class="ax" x="76" y="400" text-anchor="middle">0 h</text>
+<text class="ax" x="192.8" y="400" text-anchor="middle">5 h</text>
+<text class="ax" x="309.6" y="400" text-anchor="middle">10 h</text>
+<text class="ax" x="426.4" y="400" text-anchor="middle">15 h</text>
+<text class="ax" x="543.1" y="400" text-anchor="middle">20 h</text>
+<text class="ax" x="659.9" y="400" text-anchor="middle">25 h</text>
+<text class="axis-title" x="403.0" y="434" text-anchor="middle">hours per training run</text>
+<text class="axis-title" x="76" y="28">games past 5,500 points</text>
+<polyline class="trend" points="209.1,332.3 216.1,222.1 279.2,184.2 323.6,184.2 403,141.8 456.7,137.3 683.3,97.5"/>
+<circle class="halo" cx="683.3" cy="97.5" r="42"/>
+<text class="ann" x="489.7" y="233.8" text-anchor="middle">+14 points for 4.3&#215; the hours</text>
+<image href="/rotten/apple.png" x="188.1" y="311.3" width="42" height="42"><title>base-r200-g4: 34.4% past 5,500, 5.7 h per run</title></image>
+<text class="pt" x="240.1" y="329.3" text-anchor="start">base-r200-g4</text>
+<text class="pt-stat" x="240.1" y="346.3" text-anchor="start">34.4% &#183; 5.7 h</text>
+<image href="/fruit/cherry.png" x="195.1" y="201.1" width="42" height="42"><title>avg-r200-g4: 46.6% past 5,500, 6.0 h per run</title></image>
+<text class="pt" x="185.1" y="219.1" text-anchor="end">avg-r200-g4</text>
+<text class="pt-stat" x="185.1" y="236.1" text-anchor="end">46.6% &#183; 6.0 h &#183; reference</text>
+<image href="/fruit/strawberry.png" x="258.2" y="163.2" width="42" height="42"><title>avg-r200-g8: 50.8% past 5,500, 8.7 h per run</title></image>
+<text class="pt" x="279.2" y="141.2" text-anchor="middle">avg-r200-g8</text>
+<text class="pt-stat" x="279.2" y="158.2" text-anchor="middle">50.8% &#183; 8.7 h</text>
+<image href="/fruit/grape.png" x="302.6" y="163.2" width="42" height="42"><title>avg-r400-g4: 50.8% past 5,500, 10.6 h per run</title></image>
+<text class="pt" x="323.6" y="225.2" text-anchor="middle">avg-r400-g4</text>
+<text class="pt-stat" x="323.6" y="242.2" text-anchor="middle">50.8% &#183; 10.6 h</text>
+<image href="/fruit/orange.png" x="382" y="120.8" width="42" height="42"><title>avg-r200-g16: 55.5% past 5,500, 14.0 h per run</title></image>
+<text class="pt" x="403" y="98.8" text-anchor="middle">avg-r200-g16</text>
+<text class="pt-stat" x="403" y="115.8" text-anchor="middle">55.5% &#183; 14.0 h</text>
+<image href="/fruit/persimmon.png" x="435.7" y="116.3" width="42" height="42"><title>avg-r400-g8: 56.0% past 5,500, 16.3 h per run</title></image>
+<text class="pt" x="456.7" y="178.3" text-anchor="middle">avg-r400-g8</text>
+<text class="pt-stat" x="456.7" y="195.3" text-anchor="middle">56.0% &#183; 16.3 h</text>
+<image href="/fruit/watermelon.png" x="654.3" y="68.5" width="58" height="58"><title>avg-r400-g16: 60.4% past 5,500, 26.0 h per run</title></image>
+<text class="pt win" x="668" y="146.5" text-anchor="middle">avg-r400-g16</text>
+<text class="pt-stat" x="668" y="163.5" text-anchor="middle">60.4% &#183; 26.0 h</text>
+</svg></div>
+            <div class="chart-narrow"><svg viewBox="0 0 360 500" role="img" aria-label="Share of games past 5,500 points for seven recipes, with hours per run">
+<image href="/fruit/watermelon.png" x="6" y="18" width="32" height="32"/>
+<text class="lab mono win" x="46" y="30">avg-r400-g16</text>
+<text class="mstat" x="46" y="46">26.0 h per run</text>
+<rect class="m-track" x="44" y="54" width="252" height="14" rx="7"/>
+<rect class="m-fill win" x="44" y="54" width="234.2" height="14" rx="7"><title>avg-r400-g16: 60.4% past 5,500, 26.0 h per run</title></rect>
+<text class="val win" x="304" y="66">60.4%</text>
+<line class="sep" x1="4" x2="356" y1="76" y2="76"/>
+<image href="/fruit/persimmon.png" x="6" y="84" width="32" height="32"/>
+<text class="lab mono" x="46" y="96">avg-r400-g8</text>
+<text class="mstat" x="46" y="112">16.3 h per run</text>
+<rect class="m-track" x="44" y="120" width="252" height="14" rx="7"/>
+<rect class="m-fill" x="44" y="120" width="217.1" height="14" rx="7"><title>avg-r400-g8: 56.0% past 5,500, 16.3 h per run</title></rect>
+<text class="val" x="304" y="132">56.0%</text>
+<line class="sep" x1="4" x2="356" y1="142" y2="142"/>
+<image href="/fruit/orange.png" x="6" y="150" width="32" height="32"/>
+<text class="lab mono" x="46" y="162">avg-r200-g16</text>
+<text class="mstat" x="46" y="178">14.0 h per run</text>
+<rect class="m-track" x="44" y="186" width="252" height="14" rx="7"/>
+<rect class="m-fill" x="44" y="186" width="215.2" height="14" rx="7"><title>avg-r200-g16: 55.5% past 5,500, 14.0 h per run</title></rect>
+<text class="val" x="304" y="198">55.5%</text>
+<line class="sep" x1="4" x2="356" y1="208" y2="208"/>
+<image href="/fruit/strawberry.png" x="6" y="216" width="32" height="32"/>
+<text class="lab mono" x="46" y="228">avg-r200-g8</text>
+<text class="mstat" x="46" y="244">8.7 h per run</text>
+<rect class="m-track" x="44" y="252" width="252" height="14" rx="7"/>
+<rect class="m-fill" x="44" y="252" width="196.9" height="14" rx="7"><title>avg-r200-g8: 50.8% past 5,500, 8.7 h per run</title></rect>
+<text class="val" x="304" y="264">50.8%</text>
+<line class="sep" x1="4" x2="356" y1="274" y2="274"/>
+<image href="/fruit/grape.png" x="6" y="282" width="32" height="32"/>
+<text class="lab mono" x="46" y="294">avg-r400-g4</text>
+<text class="mstat" x="46" y="310">10.6 h per run</text>
+<rect class="m-track" x="44" y="318" width="252" height="14" rx="7"/>
+<rect class="m-fill" x="44" y="318" width="196.9" height="14" rx="7"><title>avg-r400-g4: 50.8% past 5,500, 10.6 h per run</title></rect>
+<text class="val" x="304" y="330">50.8%</text>
+<line class="sep" x1="4" x2="356" y1="340" y2="340"/>
+<image href="/fruit/cherry.png" x="6" y="348" width="32" height="32"/>
+<text class="lab mono" x="46" y="360">avg-r200-g4</text>
+<text class="mstat" x="46" y="376">6.0 h per run &#183; reference</text>
+<rect class="m-track" x="44" y="384" width="252" height="14" rx="7"/>
+<rect class="m-fill" x="44" y="384" width="180.7" height="14" rx="7"><title>avg-r200-g4: 46.6% past 5,500, 6.0 h per run</title></rect>
+<text class="val" x="304" y="396">46.6%</text>
+<line class="sep" x1="4" x2="356" y1="406" y2="406"/>
+<image href="/rotten/apple.png" x="6" y="414" width="32" height="32"/>
+<text class="lab mono" x="46" y="426">base-r200-g4</text>
+<text class="mstat" x="46" y="442">5.7 h per run</text>
+<rect class="m-track" x="44" y="450" width="252" height="14" rx="7"/>
+<rect class="m-fill" x="44" y="450" width="133.4" height="14" rx="7"><title>base-r200-g4: 34.4% past 5,500, 5.7 h per run</title></rect>
+<text class="val" x="304" y="462">34.4%</text>
+</svg></div>
+          </figure>
+
+          <figure class="chart">
+            <figcaption>
+              <h3>Four recipes differ from the reference, two do not</h3>
+              <p>
+                Each dot is how many percentage points more games pass 5,500 than the reference recipe. The line is the likely range, a 95% interval. A line that crosses zero could be chance. The best recipe is clearly ahead of the reference, but its lead over the next two could be chance.
+              </p>
+            </figcaption>
+            <div class="chart-wide"><svg viewBox="0 0 780 480" role="img" aria-label="Each recipe against the reference, with 95% intervals">
+<rect class="tint-bad" x="270" y="34" width="235" height="366" rx="14"/>
+<rect class="tint-good" x="505" y="34" width="235" height="366" rx="14"/>
+<text class="zone bad" x="387.5" y="54" text-anchor="middle">worse</text>
+<text class="zone good" x="622.5" y="54" text-anchor="middle">better</text>
+<line class="grid" x1="291.4" x2="291.4" y1="64" y2="400"/>
+<text class="ax" x="291.4" y="426" text-anchor="middle">−20</text>
+<line class="grid" x1="398.2" x2="398.2" y1="64" y2="400"/>
+<text class="ax" x="398.2" y="426" text-anchor="middle">−10</text>
+<text class="ax" x="505" y="426" text-anchor="middle">0</text>
+<line class="grid" x1="611.8" x2="611.8" y1="64" y2="400"/>
+<text class="ax" x="611.8" y="426" text-anchor="middle">+10</text>
+<line class="grid" x1="718.6" x2="718.6" y1="64" y2="400"/>
+<text class="ax" x="718.6" y="426" text-anchor="middle">+20</text>
+<line class="zero" x1="505" x2="505" y1="34" y2="400"/>
+<text class="axis-title" x="505" y="458" text-anchor="middle">points past 5,500, against the reference (avg-r200-g4)</text>
+<image href="/rotten/apple.png" x="4" y="75" width="34" height="34"/>
+<text class="lab" x="50" y="98">base-r200-g4</text>
+<line class="whisker" x1="292.4" x2="456.9" y1="92" y2="92" stroke="#d6244b"/>
+<circle cx="374.7" cy="92" r="11" fill="#d6244b" stroke="#fff" stroke-width="3"><title>base-r200-g4: −12.2 (−19.9 to −4.5)</title></circle>
+<text class="val" x="374.7" y="72" text-anchor="middle" fill="#b01638">−12.2</text>
+<line class="sep" x1="4" x2="740" y1="120" y2="120"/>
+<image href="/fruit/grape.png" x="4" y="131" width="34" height="34"/>
+<text class="lab" x="50" y="154">avg-r400-g4</text>
+<line class="whisker" x1="469.8" x2="636.4" y1="148" y2="148" stroke="#8f6f7d"/>
+<circle cx="549.9" cy="148" r="11" fill="#8f6f7d" stroke="#fff" stroke-width="3"><title>avg-r400-g4: +4.2 (−3.3 to +12.3)</title></circle>
+<text class="val" x="549.9" y="128" text-anchor="middle" fill="#6b4a58">+4.2</text>
+<line class="sep" x1="4" x2="740" y1="176" y2="176"/>
+<image href="/fruit/strawberry.png" x="4" y="187" width="34" height="34"/>
+<text class="lab" x="50" y="210">avg-r200-g8</text>
+<line class="whisker" x1="496.5" x2="603.3" y1="204" y2="204" stroke="#8f6f7d"/>
+<circle cx="549.9" cy="204" r="11" fill="#8f6f7d" stroke="#fff" stroke-width="3"><title>avg-r200-g8: +4.2 (−0.8 to +9.2)</title></circle>
+<text class="val" x="549.9" y="184" text-anchor="middle" fill="#6b4a58">+4.2</text>
+<line class="sep" x1="4" x2="740" y1="232" y2="232"/>
+<image href="/fruit/orange.png" x="4" y="243" width="34" height="34"/>
+<text class="lab" x="50" y="266">avg-r200-g16</text>
+<line class="whisker" x1="540.2" x2="658.8" y1="260" y2="260" stroke="#0d9a3b"/>
+<circle cx="600.1" cy="260" r="11" fill="#0d9a3b" stroke="#fff" stroke-width="3"><title>avg-r200-g16: +8.9 (+3.3 to +14.4)</title></circle>
+<text class="val" x="600.1" y="240" text-anchor="middle" fill="#06702a">+8.9</text>
+<line class="sep" x1="4" x2="740" y1="288" y2="288"/>
+<image href="/fruit/persimmon.png" x="4" y="299" width="34" height="34"/>
+<text class="lab" x="50" y="322">avg-r400-g8</text>
+<line class="whisker" x1="554.1" x2="654.5" y1="316" y2="316" stroke="#0d9a3b"/>
+<circle cx="605.4" cy="316" r="11" fill="#0d9a3b" stroke="#fff" stroke-width="3"><title>avg-r400-g8: +9.4 (+4.6 to +14)</title></circle>
+<text class="val" x="605.4" y="296" text-anchor="middle" fill="#06702a">+9.4</text>
+<line class="sep" x1="4" x2="740" y1="344" y2="344"/>
+<image href="/fruit/watermelon.png" x="4" y="355" width="34" height="34"/>
+<text class="lab" x="50" y="378">avg-r400-g16</text>
+<line class="whisker" x1="600.1" x2="703.7" y1="372" y2="372" stroke="#0d9a3b"/>
+<circle cx="651.3" cy="372" r="11" fill="#0d9a3b" stroke="#fff" stroke-width="3"><title>avg-r400-g16: +13.7 (+8.9 to +18.6)</title></circle>
+<text class="val" x="651.3" y="352" text-anchor="middle" fill="#06702a">+13.7</text>
+</svg></div>
+            <div class="chart-narrow"><svg viewBox="0 0 360 536" role="img" aria-label="Each recipe against the reference, with 95% intervals">
+<text class="zone bad" x="99" y="32" text-anchor="middle">worse</text>
+<text class="zone good" x="257" y="32" text-anchor="middle">better</text>
+<image href="/rotten/apple.png" x="6" y="52" width="26" height="26"/>
+<text class="lab" x="38" y="71">base-r200-g4</text>
+<text class="val" x="352" y="71" text-anchor="end" fill="#b01638">−12.2</text>
+<rect class="tint-bad" x="20" y="77" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="77" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="76" y2="109"/>
+<line class="whisker" x1="35.1" x2="145.7" y1="92" y2="92" stroke="#d6244b"/>
+<circle cx="90.4" cy="92" r="9" fill="#d6244b" stroke="#fff" stroke-width="2.5"><title>base-r200-g4: −12.2 (−19.9 to −4.5)</title></circle>
+<image href="/fruit/grape.png" x="6" y="124" width="26" height="26"/>
+<text class="lab" x="38" y="143">avg-r400-g4</text>
+<text class="val" x="352" y="143" text-anchor="end" fill="#6b4a58">+4.2</text>
+<rect class="tint-bad" x="20" y="149" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="149" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="148" y2="181"/>
+<line class="whisker" x1="154.3" x2="266.3" y1="164" y2="164" stroke="#8f6f7d"/>
+<circle cx="208.2" cy="164" r="9" fill="#8f6f7d" stroke="#fff" stroke-width="2.5"><title>avg-r400-g4: +4.2 (−3.3 to +12.3)</title></circle>
+<image href="/fruit/strawberry.png" x="6" y="196" width="26" height="26"/>
+<text class="lab" x="38" y="215">avg-r200-g8</text>
+<text class="val" x="352" y="215" text-anchor="end" fill="#6b4a58">+4.2</text>
+<rect class="tint-bad" x="20" y="221" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="221" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="220" y2="253"/>
+<line class="whisker" x1="172.3" x2="244.1" y1="236" y2="236" stroke="#8f6f7d"/>
+<circle cx="208.2" cy="236" r="9" fill="#8f6f7d" stroke="#fff" stroke-width="2.5"><title>avg-r200-g8: +4.2 (−0.8 to +9.2)</title></circle>
+<image href="/fruit/orange.png" x="6" y="268" width="26" height="26"/>
+<text class="lab" x="38" y="287">avg-r200-g16</text>
+<text class="val" x="352" y="287" text-anchor="end" fill="#06702a">+8.9</text>
+<rect class="tint-bad" x="20" y="293" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="293" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="292" y2="325"/>
+<line class="whisker" x1="201.7" x2="281.4" y1="308" y2="308" stroke="#0d9a3b"/>
+<circle cx="241.9" cy="308" r="9" fill="#0d9a3b" stroke="#fff" stroke-width="2.5"><title>avg-r200-g16: +8.9 (+3.3 to +14.4)</title></circle>
+<image href="/fruit/persimmon.png" x="6" y="340" width="26" height="26"/>
+<text class="lab" x="38" y="359">avg-r400-g8</text>
+<text class="val" x="352" y="359" text-anchor="end" fill="#06702a">+9.4</text>
+<rect class="tint-bad" x="20" y="365" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="365" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="364" y2="397"/>
+<line class="whisker" x1="211" x2="278.5" y1="380" y2="380" stroke="#0d9a3b"/>
+<circle cx="245.5" cy="380" r="9" fill="#0d9a3b" stroke="#fff" stroke-width="2.5"><title>avg-r400-g8: +9.4 (+4.6 to +14)</title></circle>
+<image href="/fruit/watermelon.png" x="6" y="412" width="26" height="26"/>
+<text class="lab" x="38" y="431">avg-r400-g16</text>
+<text class="val" x="352" y="431" text-anchor="end" fill="#06702a">+13.7</text>
+<rect class="tint-bad" x="20" y="437" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="437" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="436" y2="469"/>
+<line class="whisker" x1="241.9" x2="311.6" y1="452" y2="452" stroke="#0d9a3b"/>
+<circle cx="276.4" cy="452" r="9" fill="#0d9a3b" stroke="#fff" stroke-width="2.5"><title>avg-r400-g16: +13.7 (+8.9 to +18.6)</title></circle>
+<text class="ax" x="34.4" y="496" text-anchor="start">−20</text>
+<text class="ax" x="106.2" y="496" text-anchor="middle">−10</text>
+<text class="ax" x="178" y="496" text-anchor="middle">0</text>
+<text class="ax" x="249.8" y="496" text-anchor="middle">+10</text>
+<text class="ax" x="321.6" y="496" text-anchor="end">+20</text>
+<text class="axis-title" x="178" y="522" text-anchor="middle">points past 5,500, against the reference</text>
+</svg></div>
+            <p class="keyrow"><span class="dot good"></span>clearly better <span class="dot none"></span>not distinguishable <span class="dot bad"></span>clearly worse</p>
+          </figure>
+
+          <figure class="chart">
+            <figcaption>
+              <h3>More training raises the best games and leaves the worst ones where they were</h3>
+              <p>Each green bar covers the middle 80% of a recipe's games, from the 10th to the 90th percentile. The dark tick is the median game and the star is the mean. The worst tenth of games stays near <strong class="hl-bad">2,900</strong> for every recipe, while the best tenth keeps rising.</p>
+            </figcaption>
+            <div class="chart-wide"><svg viewBox="0 0 780 518" role="img" aria-label="Score spread for seven recipes">
+<defs><linearGradient id="range-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b6f2a7"/><stop offset="1" stop-color="#52c95f"/></linearGradient></defs>
+<line class="grid" x1="270" x2="270" y1="56" y2="434"/>
+<text class="ax" x="270" y="460" text-anchor="middle">0</text>
+<line class="grid" x1="387.5" x2="387.5" y1="56" y2="434"/>
+<text class="ax" x="387.5" y="460" text-anchor="middle">4,000</text>
+<line class="grid" x1="505" x2="505" y1="56" y2="434"/>
+<text class="ax" x="505" y="460" text-anchor="middle">8,000</text>
+<line class="grid" x1="622.5" x2="622.5" y1="56" y2="434"/>
+<text class="ax" x="622.5" y="460" text-anchor="middle">12,000</text>
+<line class="grid" x1="740" x2="740" y1="56" y2="434"/>
+<text class="ax" x="740" y="460" text-anchor="middle">16,000</text>
+<text class="axis-title" x="505" y="496" text-anchor="middle">score in one game</text>
+<line class="worst" x1="355.2" x2="355.2" y1="56" y2="434"/>
+<text class="ann" x="363.2" y="40">worst tenth: about 2,900 in every row</text>
+<image href="/rotten/apple.png" x="4" y="79" width="34" height="34"/>
+<text class="lab mono" x="50" y="101">base-r200-g4</text>
+<rect class="range" x="349.5" y="85" width="137.4" height="22" rx="11"><title>base-r200-g4: 10th percentile 2,708, median 3,612, 90th percentile 7,385, mean 4,662</title></rect>
+<line class="median" x1="376.1" x2="376.1" y1="82" y2="110"/>
+<image href="/ui/star.png" x="393.9" y="83" width="26" height="26"><title>mean 4,662</title></image>
+<line class="sep" x1="4" x2="740" y1="122" y2="122"/>
+<image href="/fruit/cherry.png" x="4" y="131" width="34" height="34"/>
+<text class="lab mono" x="50" y="153">avg-r200-g4</text>
+<rect class="range" x="353.5" y="137" width="247.8" height="22" rx="11"><title>avg-r200-g4: 10th percentile 2,843, median 4,405, 90th percentile 11,280, mean 6,057</title></rect>
+<line class="median" x1="399.4" x2="399.4" y1="134" y2="162"/>
+<image href="/ui/star.png" x="434.9" y="135" width="26" height="26"><title>mean 6,057</title></image>
+<line class="sep" x1="4" x2="740" y1="174" y2="174"/>
+<image href="/fruit/strawberry.png" x="4" y="183" width="34" height="34"/>
+<text class="lab mono" x="50" y="205">avg-r200-g8</text>
+<rect class="range" x="354.9" y="189" width="303.6" height="22" rx="11"><title>avg-r200-g8: 10th percentile 2,889, median 4,808, 90th percentile 13,225, mean 6,694</title></rect>
+<line class="median" x1="411.2" x2="411.2" y1="186" y2="214"/>
+<image href="/ui/star.png" x="453.6" y="187" width="26" height="26"><title>mean 6,694</title></image>
+<line class="sep" x1="4" x2="740" y1="226" y2="226"/>
+<image href="/fruit/grape.png" x="4" y="235" width="34" height="34"/>
+<text class="lab mono" x="50" y="257">avg-r400-g4</text>
+<rect class="range" x="356.2" y="241" width="242" height="22" rx="11"><title>avg-r400-g4: 10th percentile 2,935, median 5,308, 90th percentile 11,173, mean 6,128</title></rect>
+<line class="median" x1="425.9" x2="425.9" y1="238" y2="266"/>
+<image href="/ui/star.png" x="437" y="239" width="26" height="26"><title>mean 6,128</title></image>
+<line class="sep" x1="4" x2="740" y1="278" y2="278"/>
+<image href="/fruit/orange.png" x="4" y="287" width="34" height="34"/>
+<text class="lab mono" x="50" y="309">avg-r200-g16</text>
+<rect class="range" x="356" y="293" width="335.1" height="22" rx="11"><title>avg-r200-g16: 10th percentile 2,929, median 6,792, 90th percentile 14,337, mean 7,363</title></rect>
+<line class="median" x1="469.5" x2="469.5" y1="290" y2="318"/>
+<image href="/ui/star.png" x="473.3" y="291" width="26" height="26"><title>mean 7,363</title></image>
+<line class="sep" x1="4" x2="740" y1="330" y2="330"/>
+<image href="/fruit/persimmon.png" x="4" y="339" width="34" height="34"/>
+<text class="lab mono" x="50" y="361">avg-r400-g8</text>
+<rect class="range" x="358.4" y="345" width="281.1" height="22" rx="11"><title>avg-r400-g8: 10th percentile 3,011, median 6,681, 90th percentile 12,580, mean 7,113</title></rect>
+<line class="median" x1="466.3" x2="466.3" y1="342" y2="370"/>
+<image href="/ui/star.png" x="465.9" y="343" width="26" height="26"><title>mean 7,113</title></image>
+<line class="sep" x1="4" x2="740" y1="382" y2="382"/>
+<image href="/fruit/watermelon.png" x="4" y="391" width="34" height="34"/>
+<text class="lab mono" x="50" y="413">avg-r400-g16</text>
+<rect class="range" x="355.5" y="397" width="353.6" height="22" rx="11"><title>avg-r400-g16: 10th percentile 2,909, median 7,034, 90th percentile 14,946, mean 7,660</title></rect>
+<line class="median" x1="476.6" x2="476.6" y1="394" y2="422"/>
+<image href="/ui/star.png" x="482" y="395" width="26" height="26"><title>mean 7,660</title></image>
+</svg></div>
+            <div class="chart-narrow"><svg viewBox="0 0 360 608" role="img" aria-label="Score spread for seven recipes">
+<defs><linearGradient id="range-fill-m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b6f2a7"/><stop offset="1" stop-color="#52c95f"/></linearGradient></defs>
+<text class="ann" x="20" y="32">dashed line: worst tenth, about 2,900</text>
+<image href="/rotten/apple.png" x="6" y="52" width="26" height="26"/>
+<text class="lab mono" x="38" y="71">base-r200-g4</text>
+<rect class="m-track" x="20" y="77" width="316" height="30" rx="15"/>
+<rect class="range m" x="73.5" y="83" width="92.4" height="18" rx="9"><title>base-r200-g4: 10th percentile 2,708, median 3,612, 90th percentile 7,385, mean 4,662</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="75" y2="109"/>
+<line class="median" x1="91.3" x2="91.3" y1="79" y2="105"/>
+<image href="/ui/star.png" x="101.1" y="81" width="22" height="22"><title>mean 4,662</title></image>
+<image href="/fruit/cherry.png" x="6" y="124" width="26" height="26"/>
+<text class="lab mono" x="38" y="143">avg-r200-g4</text>
+<rect class="m-track" x="20" y="149" width="316" height="30" rx="15"/>
+<rect class="range m" x="76.1" y="155" width="166.6" height="18" rx="9"><title>avg-r200-g4: 10th percentile 2,843, median 4,405, 90th percentile 11,280, mean 6,057</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="147" y2="181"/>
+<line class="median" x1="107" x2="107" y1="151" y2="177"/>
+<image href="/ui/star.png" x="128.6" y="153" width="22" height="22"><title>mean 6,057</title></image>
+<image href="/fruit/strawberry.png" x="6" y="196" width="26" height="26"/>
+<text class="lab mono" x="38" y="215">avg-r200-g8</text>
+<rect class="m-track" x="20" y="221" width="316" height="30" rx="15"/>
+<rect class="range m" x="77.1" y="227" width="204.1" height="18" rx="9"><title>avg-r200-g8: 10th percentile 2,889, median 4,808, 90th percentile 13,225, mean 6,694</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="219" y2="253"/>
+<line class="median" x1="115" x2="115" y1="223" y2="249"/>
+<image href="/ui/star.png" x="141.2" y="225" width="22" height="22"><title>mean 6,694</title></image>
+<image href="/fruit/grape.png" x="6" y="268" width="26" height="26"/>
+<text class="lab mono" x="38" y="287">avg-r400-g4</text>
+<rect class="m-track" x="20" y="293" width="316" height="30" rx="15"/>
+<rect class="range m" x="78" y="299" width="162.7" height="18" rx="9"><title>avg-r400-g4: 10th percentile 2,935, median 5,308, 90th percentile 11,173, mean 6,128</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="291" y2="325"/>
+<line class="median" x1="124.8" x2="124.8" y1="295" y2="321"/>
+<image href="/ui/star.png" x="130" y="297" width="22" height="22"><title>mean 6,128</title></image>
+<image href="/fruit/orange.png" x="6" y="340" width="26" height="26"/>
+<text class="lab mono" x="38" y="359">avg-r200-g16</text>
+<rect class="m-track" x="20" y="365" width="316" height="30" rx="15"/>
+<rect class="range m" x="77.8" y="371" width="225.3" height="18" rx="9"><title>avg-r200-g16: 10th percentile 2,929, median 6,792, 90th percentile 14,337, mean 7,363</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="363" y2="397"/>
+<line class="median" x1="154.1" x2="154.1" y1="367" y2="393"/>
+<image href="/ui/star.png" x="154.4" y="369" width="22" height="22"><title>mean 7,363</title></image>
+<image href="/fruit/persimmon.png" x="6" y="412" width="26" height="26"/>
+<text class="lab mono" x="38" y="431">avg-r400-g8</text>
+<rect class="m-track" x="20" y="437" width="316" height="30" rx="15"/>
+<rect class="range m" x="79.5" y="443" width="189" height="18" rx="9"><title>avg-r400-g8: 10th percentile 3,011, median 6,681, 90th percentile 12,580, mean 7,113</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="435" y2="469"/>
+<line class="median" x1="151.9" x2="151.9" y1="439" y2="465"/>
+<image href="/ui/star.png" x="149.5" y="441" width="22" height="22"><title>mean 7,113</title></image>
+<image href="/fruit/watermelon.png" x="6" y="484" width="26" height="26"/>
+<text class="lab mono" x="38" y="503">avg-r400-g16</text>
+<rect class="m-track" x="20" y="509" width="316" height="30" rx="15"/>
+<rect class="range m" x="77.5" y="515" width="237.7" height="18" rx="9"><title>avg-r400-g16: 10th percentile 2,909, median 7,034, 90th percentile 14,946, mean 7,660</title></rect>
+<line class="worst" x1="77.3" x2="77.3" y1="507" y2="541"/>
+<line class="median" x1="158.9" x2="158.9" y1="511" y2="537"/>
+<image href="/ui/star.png" x="160.3" y="513" width="22" height="22"><title>mean 7,660</title></image>
+<text class="ax" x="20" y="568" text-anchor="start">0</text>
+<text class="ax" x="178" y="568" text-anchor="middle">8,000</text>
+<text class="ax" x="336" y="568" text-anchor="end">16,000</text>
+<text class="axis-title" x="178" y="594" text-anchor="middle">score in one game</text>
+</svg></div>
+            <p class="keyrow"><span class="dot range"></span>10th to 90th percentile <span class="dot median"></span>median <span class="dot mean"></span>mean</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap" id="decisions">
+        <h2 class="h"><img src="/fruit/orange.png" alt="" />Design decisions</h2>
+        <div class="drop">
+          <article class="step left">
+            <span class="num">1</span>
+            <div class="card">
+              <h3>Use the game's own physics</h3>
+              <p>Training, testing and the overlay run the same engine and constants. A recorded 30,732-point game replays to its exact score.</p>
+              <span class="chip good">kept</span>
+            </div>
+          </article>
+          <article class="step right">
+            <span class="num">2</span>
+            <div class="card">
+              <h3>Deliver it as a bookmark</h3>
+              <p>The whole bot is one bookmark. It loads the model file and everything else runs in the page, with nothing to host.</p>
+              <span class="chip good">kept</span>
+            </div>
+          </article>
+          <article class="step left">
+            <span class="num">3</span>
+            <div class="card">
+              <h3>Start from expert replays</h3>
+              <p>200 expert replays are too few to beat, but they give self-play a good head start.</p>
+              <span class="chip good">kept</span>
+            </div>
+          </article>
+          <article class="step right">
+            <span class="num">4</span>
+            <div class="card">
+              <h3>Search two drops ahead</h3>
+              <p><strong class="hl">+535 points a game</strong> over looking one drop ahead, at <strong class="hl-cost">about four times the time</strong>.</p>
+              <span class="chip good">clearly better</span>
+            </div>
+          </article>
+          <article class="step left">
+            <span class="num">5</span>
+            <div class="card">
+              <h3>Train on the search's choices</h3>
+              <p><strong class="hl">+269 points a game</strong>. Doing it a second time did not help.</p>
+              <span class="chip good">clearly better</span>
+            </div>
+          </article>
+          <article class="step right">
+            <span class="num">6</span>
+            <div class="card">
+              <h3>Each model builds on the last</h3>
+              <p>Each model is trained from the one before it. The browser runs a single network, so a single model ships.</p>
+              <span class="chip">design rule</span>
+            </div>
+          </article>
+          <div class="landing"><img src="/fruit/persimmon.png" alt="" /></div>
+        </div>
+      </section>
+
+      <section class="band" id="tried">
+        <div class="wrap">
+          <h2 class="h"><img src="/fruit/persimmon.png" alt="" />What I tried</h2>
+          <p class="sub">
+            Points per game against each idea's own baseline, with 95% intervals. These early tests used 256 to 512
+            games and older networks.
+          </p>
+          <figure class="chart">
+            <figcaption>
+              <h3>Looking ahead and distilling helped. Search tweaks did not.</h3>
+              <p>The policy prior is the one part that clearly hurt to remove. Each dot is the average change in points per game, and the line is its likely range.</p>
+            </figcaption>
+            <div class="chart-wide"><svg viewBox="0 0 780 444" role="img" aria-label="Five experiments with 95% intervals">
+<rect class="tint-bad" x="330" y="34" width="205" height="330" rx="14"/>
+<rect class="tint-good" x="535" y="34" width="205" height="330" rx="14"/>
+<text class="zone bad" x="432.5" y="54" text-anchor="middle">worse</text>
+<text class="zone good" x="637.5" y="54" text-anchor="middle">better</text>
+<line class="grid" x1="381.2" x2="381.2" y1="64" y2="364"/>
+<text class="ax" x="381.2" y="390" text-anchor="middle">−600</text>
+<line class="grid" x1="458.1" x2="458.1" y1="64" y2="364"/>
+<text class="ax" x="458.1" y="390" text-anchor="middle">−300</text>
+<text class="ax" x="535" y="390" text-anchor="middle">0</text>
+<line class="grid" x1="611.9" x2="611.9" y1="64" y2="364"/>
+<text class="ax" x="611.9" y="390" text-anchor="middle">+300</text>
+<line class="grid" x1="688.8" x2="688.8" y1="64" y2="364"/>
+<text class="ax" x="688.8" y="390" text-anchor="middle">+600</text>
+<line class="zero" x1="535" x2="535" y1="34" y2="364"/>
+<text class="axis-title" x="535" y="422" text-anchor="middle">points per game, against each idea's baseline</text>
+<image href="/fruit/watermelon.png" x="4" y="77" width="34" height="34"/>
+<text class="lab" x="50" y="100">Two drops ahead vs one drop</text>
+<line class="whisker" x1="624.9" x2="719" y1="94" y2="94" stroke="#0d9a3b"/>
+<circle cx="672.1" cy="94" r="11" fill="#0d9a3b" stroke="#fff" stroke-width="3"><title>Two drops ahead vs one drop: +535 (+351 to +718)</title></circle>
+<text class="val" x="672.1" y="74" text-anchor="middle" fill="#06702a">+535</text>
+<line class="sep" x1="4" x2="740" y1="124" y2="124"/>
+<image href="/fruit/peach.png" x="4" y="137" width="34" height="34"/>
+<text class="lab" x="50" y="160">Distil search into the network</text>
+<line class="whisker" x1="557.3" x2="650.8" y1="154" y2="154" stroke="#0d9a3b"/>
+<circle cx="603.9" cy="154" r="11" fill="#0d9a3b" stroke="#fff" stroke-width="3"><title>Distil search into the network: +269 (+87 to +452)</title></circle>
+<text class="val" x="603.9" y="134" text-anchor="middle" fill="#06702a">+269</text>
+<line class="sep" x1="4" x2="740" y1="184" y2="184"/>
+<image href="/fruit/persimmon.png" x="4" y="197" width="34" height="34"/>
+<text class="lab" x="50" y="220">Cheaper search, 54% of the time</text>
+<line class="whisker" x1="467.6" x2="580.1" y1="214" y2="214" stroke="#8f6f7d"/>
+<circle cx="523" cy="214" r="11" fill="#8f6f7d" stroke="#fff" stroke-width="3"><title>Cheaper search, 54% of the time: −47 (−263 to +176)</title></circle>
+<text class="val" x="523" y="194" text-anchor="middle" fill="#6b4a58">−47</text>
+<line class="sep" x1="4" x2="740" y1="244" y2="244"/>
+<image href="/fruit/persimmon.png" x="4" y="257" width="34" height="34"/>
+<text class="lab" x="50" y="280">Wider search, 2.4× slower</text>
+<line class="whisker" x1="486.3" x2="618" y1="274" y2="274" stroke="#8f6f7d"/>
+<circle cx="550.9" cy="274" r="11" fill="#8f6f7d" stroke="#fff" stroke-width="3"><title>Wider search, 2.4× slower: +62 (−190 to +324)</title></circle>
+<text class="val" x="550.9" y="254" text-anchor="middle" fill="#6b4a58">+62</text>
+<line class="sep" x1="4" x2="740" y1="304" y2="304"/>
+<image href="/rotten/apple.png" x="4" y="317" width="34" height="34"/>
+<text class="lab" x="50" y="340">No policy prior in the search</text>
+<line class="whisker" x1="335.1" x2="428.4" y1="334" y2="334" stroke="#d6244b"/>
+<circle cx="383" cy="334" r="11" fill="#d6244b" stroke="#fff" stroke-width="3"><title>No policy prior in the search: −593 (−780 to −416)</title></circle>
+<text class="val" x="383" y="314" text-anchor="middle" fill="#b01638">−593</text>
+</svg></div>
+            <div class="chart-narrow"><svg viewBox="0 0 360 464" role="img" aria-label="Five experiments with 95% intervals">
+<text class="zone bad" x="99" y="32" text-anchor="middle">worse</text>
+<text class="zone good" x="257" y="32" text-anchor="middle">better</text>
+<image href="/fruit/watermelon.png" x="6" y="52" width="26" height="26"/>
+<text class="lab" x="38" y="71">Two drops ahead vs one drop</text>
+<text class="val" x="352" y="71" text-anchor="end" fill="#06702a">+535</text>
+<rect class="tint-bad" x="20" y="77" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="77" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="76" y2="109"/>
+<line class="whisker" x1="247.3" x2="319.8" y1="92" y2="92" stroke="#0d9a3b"/>
+<circle cx="283.7" cy="92" r="9" fill="#0d9a3b" stroke="#fff" stroke-width="2.5"><title>Two drops ahead vs one drop: +535 (+351 to +718)</title></circle>
+<image href="/fruit/peach.png" x="6" y="124" width="26" height="26"/>
+<text class="lab" x="38" y="143">Distil search into the network</text>
+<text class="val" x="352" y="143" text-anchor="end" fill="#06702a">+269</text>
+<rect class="tint-bad" x="20" y="149" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="149" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="148" y2="181"/>
+<line class="whisker" x1="195.2" x2="267.3" y1="164" y2="164" stroke="#0d9a3b"/>
+<circle cx="231.1" cy="164" r="9" fill="#0d9a3b" stroke="#fff" stroke-width="2.5"><title>Distil search into the network: +269 (+87 to +452)</title></circle>
+<image href="/fruit/persimmon.png" x="6" y="196" width="26" height="26"/>
+<text class="lab" x="38" y="215">Cheaper search, 54% of the time</text>
+<text class="val" x="352" y="215" text-anchor="end" fill="#6b4a58">−47</text>
+<rect class="tint-bad" x="20" y="221" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="221" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="220" y2="253"/>
+<line class="whisker" x1="126.1" x2="212.8" y1="236" y2="236" stroke="#8f6f7d"/>
+<circle cx="168.7" cy="236" r="9" fill="#8f6f7d" stroke="#fff" stroke-width="2.5"><title>Cheaper search, 54% of the time: −47 (−263 to +176)</title></circle>
+<image href="/fruit/persimmon.png" x="6" y="268" width="26" height="26"/>
+<text class="lab" x="38" y="287">Wider search, 2.4× slower</text>
+<text class="val" x="352" y="287" text-anchor="end" fill="#6b4a58">+62</text>
+<rect class="tint-bad" x="20" y="293" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="293" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="292" y2="325"/>
+<line class="whisker" x1="140.5" x2="242" y1="308" y2="308" stroke="#8f6f7d"/>
+<circle cx="190.2" cy="308" r="9" fill="#8f6f7d" stroke="#fff" stroke-width="2.5"><title>Wider search, 2.4× slower: +62 (−190 to +324)</title></circle>
+<image href="/rotten/apple.png" x="6" y="340" width="26" height="26"/>
+<text class="lab" x="38" y="359">No policy prior in the search</text>
+<text class="val" x="352" y="359" text-anchor="end" fill="#b01638">−593</text>
+<rect class="tint-bad" x="20" y="365" width="158" height="30" rx="15"/>
+<rect class="tint-good" x="178" y="365" width="158" height="30" rx="15"/>
+<line class="zero" x1="178" x2="178" y1="364" y2="397"/>
+<line class="whisker" x1="23.9" x2="95.8" y1="380" y2="380" stroke="#d6244b"/>
+<circle cx="60.9" cy="380" r="9" fill="#d6244b" stroke="#fff" stroke-width="2.5"><title>No policy prior in the search: −593 (−780 to −416)</title></circle>
+<text class="ax" x="59.5" y="424" text-anchor="middle">−600</text>
+<text class="ax" x="178" y="424" text-anchor="middle">0</text>
+<text class="ax" x="296.5" y="424" text-anchor="middle">+600</text>
+<text class="axis-title" x="178" y="450" text-anchor="middle">points per game, against each baseline</text>
+</svg></div>
+            <p class="keyrow"><span class="dot good"></span>clearly better <span class="dot none"></span>not distinguishable <span class="dot bad"></span>clearly worse</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap" id="drawers">
+        <h2 class="h"><img src="/fruit/pineapple.png" alt="" />Exact scores</h2>
+        <details class="drawer">
+          <summary><img src="/fruit/grape.png" alt="" />Scores by recipe</summary>
+          <div class="table-wrap data">
+            <table>
+              <caption class="sr-only">Scores by recipe on development games</caption>
+              <thead>
+                <tr><th scope="col">Recipe</th><th scope="col">Past 5,500</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">10th pct</th><th scope="col">90th pct</th><th scope="col">15,000+</th><th scope="col">Best game</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">base-r200-g4</th><td>34.4%</td><td>4,662</td><td>3,612</td><td>2,708</td><td>7,385</td><td>0.1%</td><td>14,626</td></tr>
+                <tr><th scope="row">avg-r200-g4</th><td>46.6%</td><td>6,057</td><td>4,405</td><td>2,843</td><td>11,280</td><td>2.7%</td><td>20,920</td></tr>
+                <tr><th scope="row">avg-r200-g8</th><td>50.8%</td><td>6,694</td><td>4,808</td><td>2,889</td><td>13,225</td><td>6.1%</td><td>21,157</td></tr>
+                <tr><th scope="row">avg-r200-g16</th><td>55.5%</td><td>7,363</td><td>6,792</td><td>2,929</td><td>14,337</td><td>8.9%</td><td>25,012</td></tr>
+                <tr><th scope="row">avg-r400-g4</th><td>50.8%</td><td>6,128</td><td>5,308</td><td>2,935</td><td>11,173</td><td>2.4%</td><td>19,816</td></tr>
+                <tr><th scope="row">avg-r400-g8</th><td>56.0%</td><td>7,113</td><td>6,681</td><td>3,011</td><td>12,580</td><td>5.9%</td><td>25,323</td></tr>
+                <tr><th scope="row">avg-r400-g16</th><td>60.4%</td><td>7,660</td><td>7,034</td><td>2,909</td><td>14,946</td><td>10.1%</td><td>28,959</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="drawer">
+          <summary><img src="/fruit/apple.png" alt="" />How games were played</summary>
+          <p>
+            Exact planning with an 8&times;4 search, risk aversion 0.3, prior weight 0.02 and a 15,000-drop cap. The
+            player knows the fruit left in the bag and nothing further ahead. Development seeds were 300000 to 300511
+            and reserved seeds 310000 to 310511. The reserved ones were used once, after the pick.
+          </p>
+        </details>
+      </section>
+
+      <section class="band" id="fine">
+        <div class="wrap">
+          <h2 class="h"><img src="/rotten/apple.png" alt="" />Limits</h2>
+          <ul class="plain">
+            <li>I did not run <strong class="hl-bad">ablation testing</strong>, which means removing one part of the recipe at a time to see what each part adds. Every run costs hours of rented GPU time, so I kept the comparison to the seven recipes.</li>
+            <li>Longer training probably has more to give. Doubling the rounds added about <strong class="hl">4 to 5 points</strong> at every self-play size, and the longest recipe was the best. I stopped there because each extra round costs more GPU time.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Unofficial fan project, not affiliated with, endorsed by or connected to Suika World. The fruit,
+        jar and background artwork on this site comes from Suika World and belongs to its makers.
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var show = function () {
+          root.classList.add("ready");
+        };
+        var fonts = ['700 1em "Fredoka Variable"', '400 1em "Nunito Variable"', '700 1em "Nunito Variable"', '400 1em "JetBrains Mono"', '700 1em "JetBrains Mono"'];
+        Promise.all(fonts.map(function (font) { return document.fonts.load(font); })).then(show, show);
+        setTimeout(show, 1500);
+      })();
+    </script>
+    <script type="module" src="/src/stats.ts"></script>
+  </body>
+</html>
