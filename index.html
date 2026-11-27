@@ -215,23 +215,26 @@
       </section>
 
       <section class="wrap" id="tests">
-        <h2 class="h"><img src="/fruit/orange.png" alt="" />Tested on the same fruit</h2>
-        <p class="sub">Identical sequences, results with intervals. Experiments stop themselves when clearly worse.</p>
+        <h2 class="h"><img src="/fruit/orange.png" alt="" />How the recipes compare</h2>
+        <p class="sub">I trained the same network seven ways, three times each, and every run played the same 512 games. The table shows how many more percentage points of games pass 5,500 than the reference recipe, with the likely range in brackets. A range that stays above zero is a real gain. A range that crosses zero could be chance.</p>
         <div class="table-wrap">
           <table>
-            <caption class="sr-only">Experiment comparison results</caption>
+            <caption class="sr-only">Training recipe comparison results</caption>
             <thead>
-              <tr><th scope="col"><span class="sr-only">Fruit</span></th><th scope="col">Experiment</th><th scope="col">Breakthrough vs reference</th><th scope="col">Verdict</th></tr>
+              <tr><th scope="col"><span class="sr-only">Fruit</span></th><th scope="col">Recipe</th><th scope="col">Difference from the reference, in points</th><th scope="col">What it means</th></tr>
             </thead>
             <tbody>
-              <tr><td><img src="/fruit/peach.png" alt="" /></td><td>e12b-stages3</td><td>+0.037 [+0.004, +0.073]</td><td><span class="chip good">clearly better</span></td></tr>
-              <tr><td><img src="/fruit/persimmon.png" alt="" /></td><td>e19-late50</td><td>&minus;0.001 [&minus;0.038, +0.035]</td><td><span class="chip">not distinguishable</span></td></tr>
-              <tr><td><img src="/fruit/persimmon.png" alt="" /></td><td>e16b-melon02</td><td>&minus;0.004 [&minus;0.040, +0.032]</td><td><span class="chip">not distinguishable</span></td></tr>
-              <tr><td><img src="/rotten/apple.png" alt="" /></td><td>e14-clutter0</td><td>&minus;0.073 [&minus;0.112, &minus;0.034]</td><td><span class="chip bad">clearly worse</span></td></tr>
-              <tr><td><img src="/rotten/apple.png" alt="" /></td><td>e12-stages3</td><td>&minus;0.068 [&minus;0.102, &minus;0.034]</td><td><span class="chip bad">clearly worse</span></td></tr>
+              <tr><td><img src="/fruit/watermelon.png" alt="" /></td><td><b>avg-r400-g16</b><small>400 rounds, 16 games each. The model the bookmark uses.</small></td><td>+13.7 [+8.9, +18.6]</td><td><span class="chip good">clearly better</span></td></tr>
+              <tr><td><img src="/fruit/peach.png" alt="" /></td><td><b>avg-r400-g8</b><small>400 rounds, 8 games each</small></td><td>+9.4 [+4.6, +14.0]</td><td><span class="chip good">clearly better</span></td></tr>
+              <tr><td><img src="/fruit/peach.png" alt="" /></td><td><b>avg-r200-g16</b><small>200 rounds, 16 games each</small></td><td>+8.9 [+3.3, +14.4]</td><td><span class="chip good">clearly better</span></td></tr>
+              <tr><td><img src="/fruit/persimmon.png" alt="" /></td><td><b>avg-r400-g4</b><small>400 rounds, 4 games each</small></td><td>+4.2 [&minus;3.3, +12.3]</td><td><span class="chip ">could be chance</span></td></tr>
+              <tr><td><img src="/fruit/persimmon.png" alt="" /></td><td><b>avg-r200-g8</b><small>200 rounds, 8 games each</small></td><td>+4.2 [&minus;0.8, +9.2]</td><td><span class="chip ">could be chance</span></td></tr>
+              <tr><td><img src="/fruit/cherry.png" alt="" /></td><td><b>avg-r200-g4</b><small>200 rounds, 4 games each. The reference every row is compared with.</small></td><td>0</td><td><span class="chip ">reference</span></td></tr>
+              <tr><td><img src="/rotten/apple.png" alt="" /></td><td><b>base-r200-g4</b><small>200 rounds, 4 games each, without the averaging step</small></td><td>&minus;12.2 [&minus;19.9, &minus;4.5]</td><td><span class="chip bad">clearly worse</span></td></tr>
             </tbody>
           </table>
         </div>
+        <p class="note"><a class="more" href="/stats.html#recipes">What the names mean</a></p>
       </section>
 
       <section class="install" id="install">
