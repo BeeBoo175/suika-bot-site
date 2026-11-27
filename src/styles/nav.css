@@ -84,6 +84,18 @@
   box-shadow: 0 1px 0 rgba(74, 15, 38, 0.13);
 }
 
+.nav nav a.nav-page svg {
+  width: 12px;
+  height: 12px;
+  margin-left: -0.1rem;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
 .nav nav a.active:not(.nav-cta) {
   color: #5a3500;
   background: linear-gradient(#ffe38a, var(--gold-deep));
