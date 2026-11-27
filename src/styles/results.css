@@ -21,8 +21,8 @@
   font-weight: 700;
   font-size: clamp(2.1rem, 8vw, 3rem);
   line-height: 1.1;
-  color: #fff;
-  text-shadow: 0 3px 0 rgba(130, 80, 0, 0.4);
+  color: #6a3f06;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.4);
 }
 
 .pill b img {
