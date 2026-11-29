@@ -45,14 +45,17 @@
 }
 
 .btn-quiet {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  padding: 0.5rem 1rem;
+  padding: calc(0.8rem - 2px) calc(1.6rem - 2px);
   border: 2px dashed rgba(234, 251, 233, 0.6);
-  border-radius: 999px;
+  border-radius: 16px;
   background: transparent;
-  font: inherit;
-  font-weight: 700;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: inherit;
   color: #eafbe9;
   cursor: pointer;
 }
