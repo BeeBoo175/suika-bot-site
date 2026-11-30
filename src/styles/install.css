@@ -31,6 +31,12 @@
   padding: 0.2rem 0;
 }
 
+.steps a {
+  font-weight: 800;
+  color: #fff;
+  text-underline-offset: 3px;
+}
+
 .install-lead {
   max-width: 40rem;
   margin: 0 0 1rem;

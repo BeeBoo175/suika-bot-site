@@ -38,23 +38,24 @@ export function initMobileNotice(): void {
   dialog.setAttribute("aria-labelledby", "notice-title");
   dialog.setAttribute("aria-describedby", "notice-text");
 
-  const fruit = element("img", "notice-fruit");
+  const title = element("h2", "h light notice-title");
+  title.id = "notice-title";
+  const fruit = element("img", "");
   fruit.src = "/rotten/apple.png";
   fruit.alt = "";
-  const title = element("h2", "notice-title", "The bot can't run on phones");
-  title.id = "notice-title";
+  title.append(fruit, "You need a computer");
   const text = element(
     "p",
     "notice-text",
-    "It runs as a bookmark in a desktop browser. This rotten apple tried it on a phone and it did not go well. Open this page on a computer to try the bot, or stay and look around.",
+    "The bot runs from a bookmark in a desktop browser, so it won't work on this phone. You can still look around.",
   );
   text.id = "notice-text";
 
   const actions = element("div", "notice-actions");
-  const close = element("button", "btn btn-green", "Got it");
-  close.type = "button";
-  const copy = element("button", "btn-quiet notice-copy", "Copy the link for my computer");
+  const copy = element("button", "btn btn-green", "Copy link");
   copy.type = "button";
+  const close = element("button", "btn-quiet", "Keep browsing");
+  close.type = "button";
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(`${location.origin}/`);
@@ -63,8 +64,8 @@ export function initMobileNotice(): void {
       copy.textContent = "Copy was blocked";
     }
   });
-  actions.append(close, copy);
-  dialog.append(fruit, title, text, actions);
+  actions.append(copy, close);
+  dialog.append(title, text, actions);
 
   const dismiss = () => {
     markSeen();
@@ -82,6 +83,8 @@ export function initMobileNotice(): void {
     }
   });
   document.body.append(dialog);
+  // focus the sheet itself, so neither button opens with a focus ring
+  dialog.tabIndex = -1;
+  dialog.autofocus = true;
   dialog.showModal();
-  close.focus();
 }
